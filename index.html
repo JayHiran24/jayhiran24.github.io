@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jay Abhay Hiran — Data Science & Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1E3A5F; --orange: #D4470C; --text: #111827;
+      --muted: #6B7280; --surface: #F8F9FB; --border: #E5E7EB; --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); font-size: 16px; line-height: 1.7; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+    .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: var(--navy); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+
+    section { padding: 5rem 2rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; font-weight: 600; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text); margin-bottom: 2.5rem; letter-spacing: -0.01em; }
+
+    #hero { padding-top: 9rem; padding-bottom: 6rem; min-height: 92vh; display: flex; align-items: center; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--orange); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1.5px; background: var(--orange); }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 800; line-height: 1.05; color: var(--text); letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .bridge { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .bridge-item { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); }
+    .bridge-slash { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--orange); }
+    .hero-tagline { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background 0.2s, transform 0.15s; }
+    .btn:hover { background: #152e4d; transform: translateY(-1px); }
+
+    #about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .meta-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .meta-card { background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 6px; padding: 1rem 1.25rem; }
+    .meta-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .meta-value { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+    .meta-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; }
+    .skill-group-label { font-size: 11px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12.5px; font-weight: 500; background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; color: var(--text); }
+
+    #projects { background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+    .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s, transform 0.15s; }
+    .project-card:hover { border-color: var(--navy); transform: translateY(-2px); }
+    .status { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 1rem; letter-spacing: 0.04em; }
+    .status-live { background: #D1FAE5; color: #065F46; }
+    .status-wip  { background: #FEF3C7; color: #92400E; }
+    .status-soon { background: #F3F4F6; color: #6B7280; }
+    .project-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ptag { font-size: 11.5px; font-weight: 500; background: #EEF2FF; color: #3730A3; border-radius: 4px; padding: 2px 8px; }
+
+    #contact { background: var(--navy); }
+    #contact .eyebrow { color: #FB923C; }
+    #contact h2 { color: white; }
+    .contact-sub { font-size: 1rem; color: rgba(255,255,255,0.55); margin-bottom: 2rem; max-width: 460px; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link { display: inline-flex; align-items: center; gap: 8px; color: white; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background 0.2s, border-color 0.2s; }
+    .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+    footer { background: #0D1724; padding: 1.5rem 2rem; text-align: center; font-size: 13px; color: rgba(255,255,255,0.25); }
+
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">JAH</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">M.Tech · Data Science &amp; Engineering</p>
+    <h1>Jay Abhay<br>Hiran</h1>
+    <div class="bridge">
+      <span class="bridge-item">Automobile Engineering</span>
+      <span class="bridge-slash">/</span>
+      <span class="bridge-item">Data Science</span>
+      <span class="bridge-slash">/</span>
+      <span class="bridge-item">AI</span>
+    </div>
+    <p class="hero-tagline">Bridging automotive, analytics, and automation.</p>
+    <a href="#about" class="btn">Learn more ↓</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="eyebrow">Background</p>
+    <h2>About me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm pursuing an M.Tech in Data Science and Engineering at BITS Pilani, Pune — building on a foundation in Automobile Engineering.</p>
+        <p>My work sits at the intersection of engineering precision and data-driven thinking. I focus on data analysis, Python automation, SQL, business intelligence, and AI-driven problem-solving — applied across academic and industry contexts.</p>
+        <p>Goal: build practical data and AI solutions that improve real decision-making, efficiency, and engineering processes. Not just models that look good on paper.</p>
+      </div>
+      <div class="meta-stack">
+        <div class="meta-card">
+          <p class="meta-label">Education</p>
+          <p class="meta-value">M.Tech — Data Science &amp; Engineering</p>
+          <p class="meta-sub">BITS Pilani, Pune Campus</p>
+        </div>
+        <div class="meta-card">
+          <p class="meta-label">Background</p>
+          <p class="meta-value">Automobile Engineering</p>
+          <p class="meta-sub">Undergraduate foundation</p>
+        </div>
+        <div class="meta-card">
+          <p class="meta-label">Currently learning</p>
+          <p class="meta-value">Python · SQL · ML · BI</p>
+          <p class="meta-sub">Applied to engineering &amp; business problems</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <p class="eyebrow">Toolkit</p>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-label">Languages</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Data &amp; Analysis</p>
+        <div class="tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Tools</p>
+        <div class="tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Domain</p>
+        <div class="tags">
+          <span class="tag">Automobile Eng.</span>
+          <span class="tag">BI &amp; Reporting</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <p class="eyebrow">Work</p>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="status status-live">Live</span>
+        <p class="project-title">Personal Portfolio</p>
+        <p class="project-desc">This site — designed and deployed with GitHub Pages. First step in building a public technical presence.</p>
+        <div class="project-tags">
+          <span class="ptag">HTML/CSS</span>
+          <span class="ptag">GitHub Pages</span>
+          <span class="ptag">Git</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="status status-wip">In progress</span>
+        <p class="project-title">Data Analysis Project</p>
+        <p class="project-desc">Exploratory analysis on a real-world dataset — cleaning, visualization, and insight extraction using Python and Pandas.</p>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Pandas</span>
+          <span class="ptag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="status status-soon">Coming soon</span>
+        <p class="project-title">Open Source Contribution</p>
+        <p class="project-desc">Contributing to a beginner-friendly open source project — putting Git and GitHub skills to real use.</p>
+        <div class="project-tags">
+          <span class="ptag">Git</span>
+          <span class="ptag">Open Source</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact</h2>
+    <p class="contact-sub">Open to collaborations, internships, and conversations about data, engineering, or anything in between.</p>
+    <div class="contact-links">
+      <a href="https://github.com/JayHiran24" class="contact-link" target="_blank">GitHub ↗</a>
+      <a href="mailto:jayhiran24@gmail.com" class="contact-link">Email ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by Jay Abhay Hiran · 2025
+</footer>
+
+</body>
+</html>
