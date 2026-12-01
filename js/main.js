@@ -363,12 +363,4 @@
     document.body.removeChild(input);
     showToast('Email copied: ' + text);
   }
-
-  /* Resume TODO Placeholder Notice */
-  var resumeTodoBtn = document.getElementById('resumeTodoBtn');
-  if (resumeTodoBtn) {
-    resumeTodoBtn.addEventListener('click', function () {
-      showToast('TODO: Upload resume PDF to assets/Jay-Abhay-Hiran-Resume.pdf');
-    });
-  }
 })();
