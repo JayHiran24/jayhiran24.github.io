@@ -157,6 +157,45 @@
   });
 
   /* ------------------------------------------------------------------------
+     5b. Featured Case Study 3-Stage Progressive Disclosure
+     ------------------------------------------------------------------------ */
+  var caseBtn1 = document.getElementById('caseToggle1');
+  var caseStage1 = document.getElementById('caseStage1');
+  var caseBtn2 = document.getElementById('caseToggle2');
+  var caseStage2 = document.getElementById('caseStage2');
+
+  function setCaseStage(btn, stage, open, openHint, closedHint) {
+    if (!btn || !stage) return;
+    stage.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var hintEl = btn.querySelector('.case-trigger-hint');
+    if (hintEl) {
+      hintEl.textContent = open ? openHint : closedHint;
+    }
+  }
+
+  if (caseBtn1 && caseStage1) {
+    caseBtn1.addEventListener('click', function () {
+      var willOpen = !caseStage1.classList.contains('is-open');
+      setCaseStage(caseBtn1, caseStage1, willOpen, 'Hide details', 'Open overview');
+      if (!willOpen && caseBtn2 && caseStage2) {
+        setCaseStage(caseBtn2, caseStage2, false, 'Hide deep dive', 'Deep dive');
+      }
+    });
+  }
+
+  if (caseBtn2 && caseStage2) {
+    caseBtn2.addEventListener('click', function () {
+      var willOpen = !caseStage2.classList.contains('is-open');
+      setCaseStage(caseBtn2, caseStage2, willOpen, 'Hide deep dive', 'Deep dive');
+      if (willOpen) {
+        var resAnn = caseStage2.querySelector('.annotation-results');
+        if (resAnn) resAnn.classList.add('is-drawn');
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      6. Stats Count-Up Once + Active Nav Highlight
      ------------------------------------------------------------------------ */
   var metricValues = document.querySelectorAll('.metric-value[data-count-type]');

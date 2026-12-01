@@ -92,28 +92,6 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="hero-pills">
-              <p class="location-pill">
-                <span class="mono-dot" aria-hidden="true"></span>
-                <span>Pune, India · Open to Relocate (PAN India)</span>
-              </p>
-              <p class="availability-pill" aria-label="Availability status: Open to roles">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span>Open to roles</span>
-              </p>
-            </div>
-
-            <!-- Hand-drawn Annotation 1 -->
-            <div class="annotation annotation-location" aria-hidden="true">
-              <span class="annotation-text">Pune now, anywhere in India next</span>
-              <svg class="annotation-arrow" viewBox="0 0 96 40" width="96" height="40" fill="none">
-                <path class="draw-path" d="M 88 28 C 60 32, 34 22, 16 8" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" />
-                <path class="draw-path" d="M 25 8 L 14 7 L 17 17" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-
             <h1>Jay Abhay Hiran</h1>
             <p class="hero-roles">
               Data Scientist <span aria-hidden="true">·</span> Data Analyst <span aria-hidden="true">·</span> ML &amp;
@@ -146,6 +124,28 @@
                 <span>Download Resume</span>
                 <span class="todo-badge">TODO</span>
               </button>
+            </div>
+
+            <div class="hero-pills">
+              <p class="location-pill">
+                <span class="mono-dot" aria-hidden="true"></span>
+                <span>Pune, India</span>
+              </p>
+              <p class="availability-pill" aria-label="Availability status: Open to roles">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Open to roles</span>
+              </p>
+            </div>
+
+            <!-- Hand-drawn Annotation 1 -->
+            <div class="annotation annotation-location" aria-hidden="true">
+              <svg class="annotation-arrow" viewBox="0 0 76 38" width="76" height="38" fill="none">
+                <path class="draw-path" d="M 68 28 C 44 30, 24 20, 14 7" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 23 8 L 13 6 L 14 16" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="annotation-text">Pune now, anywhere in India next</span>
             </div>
           </div>
 
@@ -230,292 +230,352 @@
           </div>
         </div>
 
-        <article class="case-shell card glow-card">
-          <div class="case-story-grid">
-            <div class="case-block">
-              <p class="case-block-label">01 · Problem</p>
-              <h3>Silent degradation &amp; brittle cross-chemistry RUL</h3>
-              <p>
-                A battery pack accounts for roughly a third of an EV's cost and degrades silently—State of Health
-                (SoH) is usually inferred from age or mileage rather than live cell behaviour. Furthermore,
-                absolute-cycle Remaining Useful Life (RUL) models trained on one chemistry do not transfer across
-                chemistries (e.g., LCO to NCM, where out-of-domain MAE jumps to 242.1 cycles).
-              </p>
-            </div>
-
-            <div class="case-block">
-              <p class="case-block-label">02 · Approach</p>
-              <h3>Leakage-free modeling, validity gating &amp; dual serving</h3>
-              <p>
-                Built an installable <code>ev_battery</code> package covering 4 datasets—<strong>NASA</strong>,
-                <strong>CALCE</strong>, <strong>XJTU</strong>, and <strong>EV-464</strong> (52,573 EV-464 fleet rows
-                validated at 2.5% SoH MAE). Paired offline XGBoost / Random Forest models (validated via Leave-One-Cell-Out
-                CV) with a live Kafka + Spark Structured Streaming pipeline writing to TimescaleDB, a FastAPI service,
-                and a 5-tab Streamlit dashboard.
-              </p>
+        <article class="case-shell card glow-card" id="caseStudyCard">
+          <!-- Compact Surfing View (Always Visible) -->
+          <div class="case-overview">
+            <p class="case-summary-lead">
+              End-to-end streaming ML system replaying cell telemetry through Kafka and Spark Structured Streaming into
+              TimescaleDB, serving Remaining Useful Life (RUL) and State of Health (SoH) via FastAPI and a 5-tab
+              Streamlit dashboard across <strong>NASA</strong>, <strong>CALCE</strong>, <strong>XJTU</strong>, and
+              <strong>EV-464</strong> datasets.
+            </p>
+            <div class="case-highlights" aria-label="Case study headline metrics">
+              <div class="case-highlight-pill"><strong>2.70 cyc</strong> RUL LOCO-CV MAE</div>
+              <div class="case-highlight-pill"><strong>2.29%</strong> SoH RMSE</div>
+              <div class="case-highlight-pill"><strong>~0.3–0.7s</strong> Batch latency</div>
+              <div class="case-highlight-pill"><strong>100%</strong> EOL early-warning</div>
             </div>
           </div>
 
-          <!-- 03 · Architecture Diagram (Inline SVG) -->
-          <div class="case-arch-wrap">
-            <div class="case-subhead">
-              <p class="case-block-label">03 · Architecture</p>
-              <span class="arch-caption">Dual inference paths: Spark Structured Streaming (0.3–0.7 s/batch) &amp;
-                FastAPI HTTP serving</span>
-            </div>
-
-            <div class="arch-svg-frame">
-              <svg viewBox="0 0 1100 500" width="1100" height="500" role="img"
-                aria-labelledby="archDiagramTitle archDiagramDesc" xmlns="http://www.w3.org/2000/svg">
-                <title id="archDiagramTitle">EV Battery RUL &amp; SoH Real-Time Monitoring Architecture</title>
-                <desc id="archDiagramDesc">
-                  Streaming path sends raw telemetry from Kafka producer and topic into Spark Structured Streaming,
-                  which scores SoH, RUL, and anomalies per micro-batch and writes to TimescaleDB. Offline training
-                  builds XGBoost, Random Forest, and Isolation Forest artifacts consumed by both Spark and FastAPI.
-                  The 5-tab Streamlit dashboard reads live data from TimescaleDB and what-if predictions from FastAPI.
-                </desc>
-                <defs>
-                  <marker id="archArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5"
-                    orient="auto-start-reverse">
-                    <path d="M0,1 L9,5 L0,9 z" fill="#A6A6A6" />
-                  </marker>
-                  <marker id="archArrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5"
-                    markerHeight="6.5" orient="auto-start-reverse">
-                    <path d="M0,1 L9,5 L0,9 z" fill="#D4A52C" />
-                  </marker>
-                </defs>
-
-                <!-- Background panel -->
-                <rect x="0" y="0" width="1100" height="500" rx="10" fill="#121418" />
-
-                <!-- Lane Labels -->
-                <text x="24" y="28" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="11"
-                  font-weight="600" letter-spacing="1.2">STREAMING PATH</text>
-                <text x="24" y="244" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
-                  font-weight="600" letter-spacing="1.2">OFFLINE TRAINING &amp; ARTIFACTS</text>
-                <text x="348" y="380" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
-                  font-weight="600" letter-spacing="1.2">SERVING &amp; UI</text>
-
-                <!-- RAW Telemetry -->
-                <rect x="24" y="44" width="160" height="96" rx="8" fill="#1C2026" stroke="#303238" stroke-width="1.2" />
-                <text x="104" y="72" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Raw Telemetry</text>
-                <text x="104" y="94" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
-                  text-anchor="middle">NASA · CALCE · XJTU</text>
-                <text x="104" y="111" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
-                  text-anchor="middle">EV-464 (V, I, T, cap)</text>
-                <text x="104" y="128" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.5"
-                  text-anchor="middle">no pre-leaked features</text>
-
-                <!-- Kafka Producer -->
-                <rect x="220" y="44" width="132" height="96" rx="8" fill="#1C2026" stroke="#303238"
-                  stroke-width="1.2" />
-                <text x="286" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Kafka</text>
-                <text x="286" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Producer</text>
-
-                <!-- Kafka Topic -->
-                <rect x="388" y="44" width="126" height="96" rx="8" fill="#1C2026" stroke="#303238"
-                  stroke-width="1.2" />
-                <text x="451" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Kafka</text>
-                <text x="451" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Topic</text>
-
-                <!-- Spark Structured Streaming -->
-                <rect x="550" y="36" width="268" height="156" rx="8" fill="#1C2026" stroke="#D4A52C"
-                  stroke-width="1.5" />
-                <text x="684" y="61" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="14"
-                  font-weight="600" text-anchor="middle">Spark Structured Streaming</text>
-                <text x="568" y="84" fill="#F3F0E8" font-family="Inter, sans-serif" font-size="11">per micro-batch
-                  (~0.3–0.7 s):</text>
-                <text x="574" y="105" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Live SoH from
-                  registration table</text>
-                <text x="574" y="124" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Rolling features
-                  seeded from DB</text>
-                <text x="574" y="143" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• In-stream
-                  validity-gated scoring</text>
-                <text x="574" y="162" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Early-warning
-                  EOL alert emission</text>
-
-                <!-- TimescaleDB -->
-                <rect x="854" y="36" width="222" height="156" rx="8" fill="#1C2026" stroke="#303238"
-                  stroke-width="1.2" />
-                <text x="965" y="61" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="14"
-                  font-weight="600" text-anchor="middle">TimescaleDB</text>
-                <text x="872" y="88" fill="#D4A52C" font-family="JetBrains Mono, monospace"
-                  font-size="11">battery_features</text>
-                <text x="880" y="106" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5">(+ pred_soh,
-                  pred_rul, anomaly)</text>
-                <text x="872" y="132" fill="#D4A52C" font-family="JetBrains Mono, monospace"
-                  font-size="11">battery_alerts</text>
-                <text x="872" y="156" fill="#D4A52C" font-family="JetBrains Mono, monospace"
-                  font-size="11">pipeline_metrics</text>
-
-                <!-- Streaming Arrows -->
-                <line x1="184" y1="92" x2="216" y2="92" stroke="#A6A6A6" stroke-width="1.5"
-                  marker-end="url(#archArrow)" />
-                <line x1="352" y1="92" x2="384" y2="92" stroke="#A6A6A6" stroke-width="1.5"
-                  marker-end="url(#archArrow)" />
-                <line x1="514" y1="92" x2="546" y2="92" stroke="#D4A52C" stroke-width="1.6"
-                  marker-end="url(#archArrowGold)" />
-                <line x1="818" y1="108" x2="850" y2="108" stroke="#D4A52C" stroke-width="1.6"
-                  marker-end="url(#archArrowGold)" />
-
-                <!-- Offline Training -->
-                <rect x="24" y="258" width="268" height="104" rx="8" fill="#1C2026" stroke="#303238"
-                  stroke-width="1.2" />
-                <text x="158" y="282" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Offline Training &amp; Validation</text>
-                <text x="42" y="305" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• XGBoost / RF RUL
-                  &amp; XGBoost SoH</text>
-                <text x="42" y="324" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• LOCO-CV &amp;
-                  5-seed checks</text>
-                <text x="42" y="343" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• Isolation Forest +
-                  SoH monitor</text>
-
-                <!-- Model Artifacts -->
-                <rect x="348" y="258" width="248" height="104" rx="8" fill="#1C2026" stroke="#9B741F"
-                  stroke-width="1.4" />
-                <text x="472" y="288" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Model Artifacts +</text>
-                <text x="472" y="308" fill="#F2C75C" font-family="JetBrains Mono, monospace" font-size="12"
-                  text-anchor="middle">cell_reference.parquet</text>
-                <text x="472" y="334" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8"
-                  text-anchor="middle">Per-cell registration &amp; validity gate</text>
-
-                <line x1="292" y1="310" x2="344" y2="310" stroke="#A6A6A6" stroke-width="1.5"
-                  marker-end="url(#archArrow)" />
-
-                <!-- Artifact dashed lines to Spark and FastAPI -->
-                <path d="M 472 258 L 472 218 L 684 218 L 684 196" fill="none" stroke="#D4A52C" stroke-width="1.5"
-                  stroke-dasharray="5,4" marker-end="url(#archArrowGold)" />
-                <path d="M 472 362 L 472 390" fill="none" stroke="#D4A52C" stroke-width="1.5" stroke-dasharray="5,4"
-                  marker-end="url(#archArrowGold)" />
-
-                <!-- FastAPI -->
-                <rect x="348" y="394" width="248" height="84" rx="8" fill="#1C2026" stroke="#303238"
-                  stroke-width="1.2" />
-                <text x="472" y="418" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">FastAPI Service</text>
-                <text x="472" y="440" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.8"
-                  text-anchor="middle">/predict · /predict/soh · /predict/anomaly</text>
-                <text x="472" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5"
-                  text-anchor="middle">External consumers &amp; What-if scoring</text>
-
-                <!-- Streamlit Dashboard -->
-                <rect x="664" y="394" width="320" height="84" rx="8" fill="#1C2026" stroke="#D4A52C"
-                  stroke-width="1.4" />
-                <text x="824" y="420" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="13.5"
-                  font-weight="600" text-anchor="middle">Streamlit Dashboard (5 Tabs)</text>
-                <text x="824" y="442" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
-                  text-anchor="middle">LIVE = TimescaleDB · REPLAY = Parquet</text>
-                <text x="824" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
-                  text-anchor="middle">What-if = FastAPI · Fleet, Cell, Alerts, EV-464</text>
-
-                <!-- Serving Arrows -->
-                <line x1="596" y1="436" x2="660" y2="436" stroke="#A6A6A6" stroke-width="1.5"
-                  marker-end="url(#archArrow)" />
-                <path d="M 965 192 L 965 370 L 824 370 L 824 390" fill="none" stroke="#D4A52C" stroke-width="1.5"
-                  marker-end="url(#archArrowGold)" />
-
-                <!-- Legend -->
-                <line x1="24" y1="452" x2="54" y2="452" stroke="#A6A6A6" stroke-width="1.5"
-                  marker-end="url(#archArrow)" />
-                <text x="64" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Data / query
-                  flow</text>
-                <line x1="184" y1="452" x2="214" y2="452" stroke="#D4A52C" stroke-width="1.5" stroke-dasharray="5,4"
-                  marker-end="url(#archArrowGold)" />
-                <text x="224" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Model artifacts</text>
+          <button type="button" class="case-stage-trigger" id="caseToggle1" aria-expanded="false"
+            aria-controls="caseStage1">
+            <span class="case-trigger-text">
+              <span class="case-trigger-step">01 – 02</span>
+              <span class="case-trigger-title">Read Problem &amp; Approach</span>
+            </span>
+            <span class="case-trigger-right">
+              <span class="case-trigger-hint">Open overview</span>
+              <svg class="case-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
-            </div>
-          </div>
+            </span>
+          </button>
 
-          <!-- 04 · Results Table -->
-          <div class="case-results-wrap">
-            <div class="case-subhead">
-              <p class="case-block-label">04 · Results</p>
-              <span class="arch-caption">Held-out split: 2.32 MAE vs 5.26 linear baseline · EV-464: 52,573 fleet rows
-                (2.5% MAE)</span>
-            </div>
+          <!-- Stage 1: Problem & Approach (01 & 02) -->
+          <div class="case-collapse" id="caseStage1" role="region" aria-labelledby="caseToggle1">
+            <div class="case-collapse-inner">
+              <div class="case-story-grid">
+                <div class="case-block">
+                  <p class="case-block-label">01 · Problem</p>
+                  <h3>Silent degradation &amp; brittle cross-chemistry RUL</h3>
+                  <p>
+                    A battery pack accounts for roughly a third of an EV's cost and degrades silently—State of Health
+                    (SoH) is usually inferred from age or mileage rather than live cell behaviour. Furthermore,
+                    absolute-cycle Remaining Useful Life (RUL) models trained on one chemistry do not transfer across
+                    chemistries (e.g., LCO to NCM, where out-of-domain MAE jumps to 242.1 cycles).
+                  </p>
+                </div>
 
-            <div class="results-table-wrap">
-              <table class="results-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Target</th>
-                    <th scope="col">Result</th>
-                    <th scope="col">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>RUL MAE &lt; 30 cycles</td>
-                    <td class="mono-cell">2.32 (served split), 2.70 (LOCO-CV, headline)</td>
-                    <td>
-                      <span class="status-cell">
-                        <span class="status-dot status-dot-pass" aria-hidden="true"></span>
-                        <span>Pass</span>
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>SoH RMSE &lt; 2%</td>
-                    <td class="mono-cell">2.29%</td>
-                    <td>
-                      <span class="status-cell status-cell-muted">
-                        <span class="status-dot status-dot-miss" aria-hidden="true"></span>
-                        <span>Marginal miss</span>
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Anomaly F1 &gt; 0.82</td>
-                    <td class="mono-cell">0.13; early-warning monitor at 100% coverage</td>
-                    <td>
-                      <span class="status-cell status-cell-muted">
-                        <span class="status-dot status-dot-miss" aria-hidden="true"></span>
-                        <span>Not met</span>
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>End-to-end latency &lt; 3 s/batch</td>
-                    <td class="mono-cell">~0.3–0.7 s/batch steady state</td>
-                    <td>
-                      <span class="status-cell">
-                        <span class="status-dot status-dot-pass" aria-hidden="true"></span>
-                        <span>Pass</span>
-                      </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                <div class="case-block">
+                  <p class="case-block-label">02 · Approach</p>
+                  <h3>Leakage-free modeling, validity gating &amp; dual serving</h3>
+                  <p>
+                    Built an installable <code>ev_battery</code> package covering 4 datasets—<strong>NASA</strong>,
+                    <strong>CALCE</strong>, <strong>XJTU</strong>, and <strong>EV-464</strong> (52,573 EV-464 fleet
+                    rows validated at 2.5% SoH MAE). Paired offline XGBoost / Random Forest models (validated via
+                    Leave-One-Cell-Out CV) with a live Kafka + Spark Structured Streaming pipeline writing to
+                    TimescaleDB, a FastAPI service, and a 5-tab Streamlit dashboard.
+                  </p>
+                </div>
+              </div>
 
-            <!-- Hand-drawn Annotation 4 -->
-            <div class="annotation annotation-results" aria-hidden="true">
-              <svg class="annotation-arrow" viewBox="0 0 88 38" width="88" height="38" fill="none">
-                <path class="draw-path" d="M 80 28 C 52 30, 30 22, 12 8" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" />
-                <path class="draw-path" d="M 21 9 L 11 7 L 13 17" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span class="annotation-text">honest numbers, misses included</span>
-            </div>
+              <button type="button" class="case-stage-trigger case-stage-trigger-deep" id="caseToggle2"
+                aria-expanded="false" aria-controls="caseStage2">
+                <span class="case-trigger-text">
+                  <span class="case-trigger-step">03 – 04</span>
+                  <span class="case-trigger-title">Inspect Architecture, Results &amp; Evaluation Note</span>
+                </span>
+                <span class="case-trigger-right">
+                  <span class="case-trigger-hint">Deep dive</span>
+                  <svg class="case-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
 
-            <div class="honest-note">
-              <h4>Why the anomaly F1 target was the wrong bar</h4>
-              <p>
-                None of the battery datasets include true fault labels. Two unsupervised Isolation Forest variants
-                (sudden-fade and warning-band heuristics) capped at <strong>0.13 F1</strong> across contamination
-                settings—a labelling gap, not a tuning problem. Operationally, the system relies on a deterministic SoH
-                early-warning threshold monitor that achieved <strong>100% coverage</strong> with a <strong>33-cycle
-                  median lead</strong> across 31 EOL cells.
-                <a href="https://github.com/JayHiran24/EV-Battery-Project/blob/main/docs/evaluation.md" target="_blank"
-                  rel="noopener noreferrer">Read full breakdown in <code>docs/evaluation.md</code> ↗</a>
-              </p>
+              <!-- Stage 2: Architecture, Results & Honest Note (03 & 04) -->
+              <div class="case-collapse" id="caseStage2" role="region" aria-labelledby="caseToggle2">
+                <div class="case-collapse-inner case-stage2-inner">
+                  <!-- 03 · Architecture Diagram (Inline SVG) -->
+                  <div class="case-arch-wrap">
+                    <div class="case-subhead">
+                      <p class="case-block-label">03 · Architecture</p>
+                      <span class="arch-caption">Dual inference paths: Spark Structured Streaming (0.3–0.7 s/batch)
+                        &amp; FastAPI HTTP serving</span>
+                    </div>
+
+                    <div class="arch-svg-frame">
+                      <svg viewBox="0 0 1100 500" width="1100" height="500" role="img"
+                        aria-labelledby="archDiagramTitle archDiagramDesc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="archDiagramTitle">EV Battery RUL &amp; SoH Real-Time Monitoring Architecture</title>
+                        <desc id="archDiagramDesc">
+                          Streaming path sends raw telemetry from Kafka producer and topic into Spark Structured
+                          Streaming, which scores SoH, RUL, and anomalies per micro-batch and writes to TimescaleDB.
+                          Offline training builds XGBoost, Random Forest, and Isolation Forest artifacts consumed by
+                          both Spark and FastAPI. The 5-tab Streamlit dashboard reads live data from TimescaleDB and
+                          what-if predictions from FastAPI.
+                        </desc>
+                        <defs>
+                          <marker id="archArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5"
+                            markerHeight="6.5" orient="auto-start-reverse">
+                            <path d="M0,1 L9,5 L0,9 z" fill="#A6A6A6" />
+                          </marker>
+                          <marker id="archArrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5"
+                            markerHeight="6.5" orient="auto-start-reverse">
+                            <path d="M0,1 L9,5 L0,9 z" fill="#D4A52C" />
+                          </marker>
+                        </defs>
+
+                        <!-- Background panel -->
+                        <rect x="0" y="0" width="1100" height="500" rx="10" fill="#121418" />
+
+                        <!-- Lane Labels -->
+                        <text x="24" y="28" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="11"
+                          font-weight="600" letter-spacing="1.2">STREAMING PATH</text>
+                        <text x="24" y="244" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
+                          font-weight="600" letter-spacing="1.2">OFFLINE TRAINING &amp; ARTIFACTS</text>
+                        <text x="348" y="380" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
+                          font-weight="600" letter-spacing="1.2">SERVING &amp; UI</text>
+
+                        <!-- RAW Telemetry -->
+                        <rect x="24" y="44" width="160" height="96" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="104" y="72" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Raw Telemetry</text>
+                        <text x="104" y="94" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                          text-anchor="middle">NASA · CALCE · XJTU</text>
+                        <text x="104" y="111" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                          text-anchor="middle">EV-464 (V, I, T, cap)</text>
+                        <text x="104" y="128" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.5"
+                          text-anchor="middle">no pre-leaked features</text>
+
+                        <!-- Kafka Producer -->
+                        <rect x="220" y="44" width="132" height="96" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="286" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Kafka</text>
+                        <text x="286" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Producer</text>
+
+                        <!-- Kafka Topic -->
+                        <rect x="388" y="44" width="126" height="96" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="451" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Kafka</text>
+                        <text x="451" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Topic</text>
+
+                        <!-- Spark Structured Streaming -->
+                        <rect x="550" y="36" width="268" height="156" rx="8" fill="#1C2026" stroke="#D4A52C"
+                          stroke-width="1.5" />
+                        <text x="684" y="61" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="14"
+                          font-weight="600" text-anchor="middle">Spark Structured Streaming</text>
+                        <text x="568" y="84" fill="#F3F0E8" font-family="Inter, sans-serif" font-size="11">per
+                          micro-batch (~0.3–0.7 s):</text>
+                        <text x="574" y="105" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Live SoH
+                          from registration table</text>
+                        <text x="574" y="124" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Rolling
+                          features seeded from DB</text>
+                        <text x="574" y="143" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">•
+                          In-stream validity-gated scoring</text>
+                        <text x="574" y="162" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">•
+                          Early-warning EOL alert emission</text>
+
+                        <!-- TimescaleDB -->
+                        <rect x="854" y="36" width="222" height="156" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="965" y="61" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="14"
+                          font-weight="600" text-anchor="middle">TimescaleDB</text>
+                        <text x="872" y="88" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                          font-size="11">battery_features</text>
+                        <text x="880" y="106" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5">(+
+                          pred_soh, pred_rul, anomaly)</text>
+                        <text x="872" y="132" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                          font-size="11">battery_alerts</text>
+                        <text x="872" y="156" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                          font-size="11">pipeline_metrics</text>
+
+                        <!-- Streaming Arrows -->
+                        <line x1="184" y1="92" x2="216" y2="92" stroke="#A6A6A6" stroke-width="1.5"
+                          marker-end="url(#archArrow)" />
+                        <line x1="352" y1="92" x2="384" y2="92" stroke="#A6A6A6" stroke-width="1.5"
+                          marker-end="url(#archArrow)" />
+                        <line x1="514" y1="92" x2="546" y2="92" stroke="#D4A52C" stroke-width="1.6"
+                          marker-end="url(#archArrowGold)" />
+                        <line x1="818" y1="108" x2="850" y2="108" stroke="#D4A52C" stroke-width="1.6"
+                          marker-end="url(#archArrowGold)" />
+
+                        <!-- Offline Training -->
+                        <rect x="24" y="258" width="268" height="104" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="158" y="282" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Offline Training &amp; Validation</text>
+                        <text x="42" y="305" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• XGBoost /
+                          RF RUL &amp; XGBoost SoH</text>
+                        <text x="42" y="324" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• LOCO-CV
+                          &amp; 5-seed checks</text>
+                        <text x="42" y="343" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• Isolation
+                          Forest + SoH monitor</text>
+
+                        <!-- Model Artifacts -->
+                        <rect x="348" y="258" width="248" height="104" rx="8" fill="#1C2026" stroke="#9B741F"
+                          stroke-width="1.4" />
+                        <text x="472" y="288" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Model Artifacts +</text>
+                        <text x="472" y="308" fill="#F2C75C" font-family="JetBrains Mono, monospace" font-size="12"
+                          text-anchor="middle">cell_reference.parquet</text>
+                        <text x="472" y="334" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8"
+                          text-anchor="middle">Per-cell registration &amp; validity gate</text>
+
+                        <line x1="292" y1="310" x2="344" y2="310" stroke="#A6A6A6" stroke-width="1.5"
+                          marker-end="url(#archArrow)" />
+
+                        <!-- Artifact dashed lines to Spark and FastAPI -->
+                        <path d="M 472 258 L 472 218 L 684 218 L 684 196" fill="none" stroke="#D4A52C"
+                          stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#archArrowGold)" />
+                        <path d="M 472 362 L 472 390" fill="none" stroke="#D4A52C" stroke-width="1.5"
+                          stroke-dasharray="5,4" marker-end="url(#archArrowGold)" />
+
+                        <!-- FastAPI -->
+                        <rect x="348" y="394" width="248" height="84" rx="8" fill="#1C2026" stroke="#303238"
+                          stroke-width="1.2" />
+                        <text x="472" y="418" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">FastAPI Service</text>
+                        <text x="472" y="440" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.8"
+                          text-anchor="middle">/predict · /predict/soh · /predict/anomaly</text>
+                        <text x="472" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5"
+                          text-anchor="middle">External consumers &amp; What-if scoring</text>
+
+                        <!-- Streamlit Dashboard -->
+                        <rect x="664" y="394" width="320" height="84" rx="8" fill="#1C2026" stroke="#D4A52C"
+                          stroke-width="1.4" />
+                        <text x="824" y="420" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                          font-weight="600" text-anchor="middle">Streamlit Dashboard (5 Tabs)</text>
+                        <text x="824" y="442" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                          text-anchor="middle">LIVE = TimescaleDB · REPLAY = Parquet</text>
+                        <text x="824" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                          text-anchor="middle">What-if = FastAPI · Fleet, Cell, Alerts, EV-464</text>
+
+                        <!-- Serving Arrows -->
+                        <line x1="596" y1="436" x2="660" y2="436" stroke="#A6A6A6" stroke-width="1.5"
+                          marker-end="url(#archArrow)" />
+                        <path d="M 965 192 L 965 370 L 824 370 L 824 390" fill="none" stroke="#D4A52C"
+                          stroke-width="1.5" marker-end="url(#archArrowGold)" />
+
+                        <!-- Legend -->
+                        <line x1="24" y1="452" x2="54" y2="452" stroke="#A6A6A6" stroke-width="1.5"
+                          marker-end="url(#archArrow)" />
+                        <text x="64" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Data / query
+                          flow</text>
+                        <line x1="184" y1="452" x2="214" y2="452" stroke="#D4A52C" stroke-width="1.5"
+                          stroke-dasharray="5,4" marker-end="url(#archArrowGold)" />
+                        <text x="224" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Model
+                          artifacts</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- 04 · Results Table -->
+                  <div class="case-results-wrap">
+                    <div class="case-subhead">
+                      <p class="case-block-label">04 · Results</p>
+                      <span class="arch-caption">Held-out split: 2.32 MAE vs 5.26 linear baseline · EV-464: 52,573
+                        fleet rows (2.5% MAE)</span>
+                    </div>
+
+                    <div class="results-table-wrap">
+                      <table class="results-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Target</th>
+                            <th scope="col">Result</th>
+                            <th scope="col">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>RUL MAE &lt; 30 cycles</td>
+                            <td class="mono-cell">2.32 (served split), 2.70 (LOCO-CV, headline)</td>
+                            <td>
+                              <span class="status-cell">
+                                <span class="status-dot status-dot-pass" aria-hidden="true"></span>
+                                <span>Pass</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>SoH RMSE &lt; 2%</td>
+                            <td class="mono-cell">2.29%</td>
+                            <td>
+                              <span class="status-cell status-cell-muted">
+                                <span class="status-dot status-dot-miss" aria-hidden="true"></span>
+                                <span>Marginal miss</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Anomaly F1 &gt; 0.82</td>
+                            <td class="mono-cell">0.13; early-warning monitor at 100% coverage</td>
+                            <td>
+                              <span class="status-cell status-cell-muted">
+                                <span class="status-dot status-dot-miss" aria-hidden="true"></span>
+                                <span>Not met</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>End-to-end latency &lt; 3 s/batch</td>
+                            <td class="mono-cell">~0.3–0.7 s/batch steady state</td>
+                            <td>
+                              <span class="status-cell">
+                                <span class="status-dot status-dot-pass" aria-hidden="true"></span>
+                                <span>Pass</span>
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- Hand-drawn Annotation 4 -->
+                    <div class="annotation annotation-results" aria-hidden="true">
+                      <svg class="annotation-arrow" viewBox="0 0 88 38" width="88" height="38" fill="none">
+                        <path class="draw-path" d="M 80 28 C 52 30, 30 22, 12 8" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" />
+                        <path class="draw-path" d="M 21 9 L 11 7 L 13 17" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="annotation-text">honest numbers, misses included</span>
+                    </div>
+
+                    <div class="honest-note">
+                      <h4>Why the anomaly F1 target was the wrong bar</h4>
+                      <p>
+                        None of the battery datasets include true fault labels. Two unsupervised Isolation Forest
+                        variants (sudden-fade and warning-band heuristics) capped at <strong>0.13 F1</strong> across
+                        contamination settings—a labelling gap, not a tuning problem. Operationally, the system relies on
+                        a deterministic SoH early-warning threshold monitor that achieved <strong>100% coverage</strong>
+                        with a <strong>33-cycle median lead</strong> across 31 EOL cells.
+                        <a href="https://github.com/JayHiran24/EV-Battery-Project/blob/main/docs/evaluation.md"
+                          target="_blank" rel="noopener noreferrer">Read full breakdown in <code>docs/evaluation.md</code>
+                          ↗</a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
