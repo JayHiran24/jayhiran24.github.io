@@ -1,1443 +1,899 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jay Abhay Hiran — Data Scientist &amp; Data Analyst</title>
   <meta name="description"
-    content="Portfolio and resume of Jay Abhay Hiran — M.Tech Data Science & Engineering (BITS Pilani). Data Scientist & Data Analyst specializing in Python, SQL, XGBoost, PySpark, Kafka, Power BI, and workflow automation.">
+    content="Portfolio of Jay Abhay Hiran — M.Tech Data Science & Engineering (BITS Pilani WILP, 2024–2026). Data Scientist & Data Analyst in Pune (open to relocate PAN India) specializing in Python, SQL, XGBoost, PySpark, Kafka, Power BI, and automation.">
+  <meta name="theme-color" content="#08090B">
+  <link rel="canonical" href="https://jayhiran24.github.io/">
+
+  <!-- Open Graph -->
   <meta property="og:title" content="Jay Abhay Hiran — Data Scientist & Data Analyst">
   <meta property="og:description"
-    content="M.Tech Data Science & Engineering (BITS Pilani) with 3.5+ years in automotive analytics, Power BI reporting, Python ETL automation, and applied ML pipelines.">
+    content="M.Tech Data Science & Engineering (BITS Pilani WILP) with 3.5+ years in automotive commercial analytics, Power BI reporting, Python ETL automation, and applied ML pipelines.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jayhiran24.github.io/">
+  <meta property="og:image" content="https://jayhiran24.github.io/assets/jay-hiran.jpg">
+
+  <!-- Favicon -->
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231E3A5F'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter, system-ui, sans-serif' font-weight='700' font-size='25' fill='%23FFFFFF'>JH</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2308090B' stroke='%23D4A52C' stroke-width='3'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Space Grotesk, system-ui, sans-serif' font-weight='700' font-size='25' fill='%23D4A52C'>JH</text></svg>">
+
+  <!-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (labels/numbers), Reenie Beanie (annotations) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('jah-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) { }
-    })();
-  </script>
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root,
-    [data-theme="light"] {
-      --bg: #FFFFFF;
-      --surface: #FAFAFA;
-      --surface-subtle: #F4F6F9;
-      --text: #18181B;
-      --text-secondary: #3F3F46;
-      --muted: #71717A;
-      --accent: #1D4ED8;
-      --accent-navy: #1E3A5F;
-      --accent-soft: #EFF6FF;
-      --accent-border: #BFDBFE;
-      --border: #E4E4E7;
-      --border-strong: #D4D4D8;
-      --nav-bg: rgba(255, 255, 255, 0.92);
-      --status-live-bg: #ECFDF5;
-      --status-live-text: #065F46;
-      --status-case-bg: #F4F4F5;
-      --status-case-text: #3F3F46;
-    }
-
-    [data-theme="dark"] {
-      --bg: #111317;
-      --surface: #181B20;
-      --surface-subtle: #1E2229;
-      --text: #F4F4F5;
-      --text-secondary: #D4D4D8;
-      --muted: #A1A1AA;
-      --accent: #60A5FA;
-      --accent-navy: #3B82F6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --accent-border: rgba(96, 165, 250, 0.35);
-      --border: #27272A;
-      --border-strong: #3F3F46;
-      --nav-bg: rgba(17, 19, 23, 0.92);
-      --status-live-bg: rgba(16, 185, 129, 0.14);
-      --status-live-text: #6EE7B7;
-      --status-case-bg: #27272A;
-      --status-case-text: #D4D4D8;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.875em;
-      background: var(--surface-subtle);
-      padding: 0.1em 0.35em;
-      border-radius: 4px;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Navigation */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 1rem;
-    }
-
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.98rem;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      background: #1E3A5F;
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    [data-theme="light"] .icon-sun {
-      display: none;
-    }
-
-    [data-theme="dark"] .icon-moon {
-      display: none;
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.45rem 0.85rem;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      background: var(--bg);
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .nav-cta:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Sections */
-    section {
-      padding: 4.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-header {
-      margin-bottom: 2.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .section-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    h2 {
-      font-size: clamp(1.65rem, 2.6vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 500px;
-    }
-
-    /* Hero */
-    #hero {
-      padding-top: 4rem;
-      padding-bottom: 4rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-kicker {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 0.85rem;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 4.2vw, 3.25rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 0.9rem;
-    }
-
-    .hero-roles {
-      font-size: 1.08rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-roles span {
-      color: var(--muted);
-      margin: 0 0.45rem;
-    }
-
-    .hero-summary {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 58ch;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      padding: 0.65rem 1.2rem;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: #1E3A5F;
-      color: #FFFFFF;
-    }
-
-    [data-theme="dark"] .btn-primary {
-      background: #2563EB;
-    }
-
-    .btn-primary:hover {
-      background: #162D4A;
-    }
-
-    [data-theme="dark"] .btn-primary:hover {
-      background: #1D4ED8;
-    }
-
-    .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Hero Portrait Column */
-    .portrait-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .portrait-frame {
-      width: 100%;
-      max-width: 280px;
-      aspect-ratio: 3 / 4;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .portrait-caption {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .portrait-caption strong {
-      display: block;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Clean Metric Summary Row */
-    .metrics-row {
-      margin-top: 3.25rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-    }
-
-    .metric-item {
-      padding-right: 0.75rem;
-    }
-
-    .metric-value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.2;
-      margin-bottom: 0.25rem;
-    }
-
-    .metric-value span {
-      color: var(--accent);
-    }
-
-    .metric-label {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Experience Section */
-    #experience {
-      background: var(--surface);
-    }
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--border);
-    }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 265px 1fr;
-      gap: 2rem;
-      padding: 1.85rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exp-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .exp-date {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .exp-company {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
-    .exp-detail-line {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .exp-location {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .exp-dept {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: 0.45rem;
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    .exp-body h3 {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.7rem;
-    }
-
-    .exp-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .exp-bullets li {
-      position: relative;
-      padding-left: 1.1rem;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .exp-bullets li::before {
-      content: '–';
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .exp-bullets strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Projects Section */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .filter-btn {
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 500;
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: #1E3A5F;
-      color: #FFFFFF;
-      border-color: #1E3A5F;
-    }
-
-    [data-theme="dark"] .filter-btn.active {
-      background: #2563EB;
-      border-color: #2563EB;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.15rem;
-      transition: border-color 0.15s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .project-card.featured {
-      grid-column: 1 / -1;
-      border-left: 3px solid var(--accent);
-      padding: 1.75rem;
-    }
-
-    .project-card.hidden-card {
-      display: none;
-    }
-
-    .project-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .status-pill {
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 0.2rem 0.6rem;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .status-live {
-      background: var(--status-live-bg);
-      color: var(--status-live-text);
-    }
-
-    .status-case {
-      background: var(--status-case-bg);
-      color: var(--status-case-text);
-    }
-
-    .project-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .project-title {
-      font-size: 1.18rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      line-height: 1.3;
-    }
-
-    .project-card.featured .project-title {
-      font-size: 1.35rem;
-    }
-
-    .project-desc {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* Featured Project Pipeline & Metrics (Balanced, Restrained) */
-    .featured-details {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.15rem;
-      margin-top: 1.15rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .pipeline-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .pipeline-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-right: 0.35rem;
-    }
-
-    .pipe-step {
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.26rem 0.6rem;
-      border-radius: 5px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .pipe-arrow {
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .featured-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      padding: 0.9rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .f-metric strong {
-      display: block;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .f-metric span {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-      display: block;
-    }
-
-    .project-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .ptags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .ptag {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
-    }
-
-    .plink {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .plink:hover {
-      text-decoration: underline;
-    }
-
-    .plink-muted {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Skills Section (Prominent, Organized, Compact) */
-    #skills {
-      background: var(--surface);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-    }
-
-    .skill-group {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--accent);
-      border-radius: 9px;
-      padding: 1.45rem;
-    }
-
-    .skill-group-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .skill-group-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .skill-group-sub {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-tag {
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.34rem 0.72rem;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-
-    .skill-tag.core {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Education & Languages */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .edu-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 1.35rem;
-    }
-
-    .edu-card.primary-edu {
-      border-top-color: var(--accent);
-    }
-
-    .edu-year {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .edu-degree {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-      margin-bottom: 0.3rem;
-    }
-
-    .edu-school {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 0.55rem;
-    }
-
-    .edu-detail {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .credentials-strip {
-      margin-top: 1.35rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 1rem 1.35rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .credentials-strip strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Contact Section */
-    #contact {
-      background: var(--surface);
-    }
-
-    .contact-panel {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.25rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-
-    .contact-copy {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 48ch;
-      margin: 0.75rem 0 1rem;
-    }
-
-    .contact-roles {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .contact-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      text-align: left;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .contact-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .contact-btn span.sub {
-      font-size: 0.8rem;
-      font-weight: 400;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 1.5rem 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: #18181B;
-      color: #FFFFFF;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .portrait-frame {
-        max-width: 240px;
-      }
-
-      .metrics-row,
-      .featured-metrics {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .edu-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      section {
-        padding: 3.5rem 0;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .exp-item {
-        grid-template-columns: 1fr;
-        gap: 0.9rem;
-      }
-
-      .exp-company {
-        white-space: normal;
-      }
-
-      .projects-grid,
-      .skills-grid,
-      .metrics-row,
-      .featured-metrics {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-panel {
-        padding: 1.5rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="navbar">
+  <header class="navbar" id="top">
     <div class="container nav-inner">
       <a class="nav-brand" href="#hero">
-        <span class="brand-mark">JH</span>
-        <span>Jay Abhay Hiran</span>
+        <span class="brand-mark" aria-hidden="true">JH</span>
+        <span class="brand-name">Jay Abhay Hiran</span>
       </a>
-      <div class="nav-right">
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#experience" data-nav="experience">Experience</a></li>
+          <li><a href="#projects" data-nav="projects">Projects</a></li>
+          <li><a href="#skills" data-nav="skills">Skills</a></li>
+          <li><a href="#education" data-nav="education">Education</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
-        <div class="nav-actions">
-          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle color theme"
-            title="Toggle light/dark theme">
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-          <a class="nav-cta" href="https://github.com/JayHiran24" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://github.com/JayHiran24" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button class="nav-menu-btn" type="button" id="mobileMenuBtn" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Signature Interaction 1: Scroll Progress Line -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <section id="hero">
+  <main id="main-content">
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="section hero-section">
       <div class="container">
         <div class="hero-grid">
-          <div>
-            <p class="hero-kicker">Pune, India · Open to Relocate (PAN India)</p>
+          <div class="hero-copy">
+            <div class="hero-pills">
+              <p class="location-pill">
+                <span class="mono-dot" aria-hidden="true"></span>
+                <span>Pune, India · Open to Relocate (PAN India)</span>
+              </p>
+              <p class="availability-pill" aria-label="Availability status: Open to roles">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Open to roles</span>
+              </p>
+            </div>
+
+            <!-- Hand-drawn Annotation 1 -->
+            <div class="annotation annotation-location" aria-hidden="true">
+              <span class="annotation-text">Pune now, anywhere in India next</span>
+              <svg class="annotation-arrow" viewBox="0 0 96 40" width="96" height="40" fill="none">
+                <path class="draw-path" d="M 88 28 C 60 32, 34 22, 16 8" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 25 8 L 14 7 L 17 17" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
             <h1>Jay Abhay Hiran</h1>
             <p class="hero-roles">
-              Data Scientist <span>·</span> Data Analyst <span>·</span> ML &amp; Automation
+              Data Scientist <span aria-hidden="true">·</span> Data Analyst <span aria-hidden="true">·</span> ML &amp;
+              Automation
             </p>
             <p class="hero-summary">
-              M.Tech in Data Science &amp; Engineering (BITS Pilani) graduate combining 3.5+ years of automotive
-              commercial analytics, Power BI reporting, and Python workflow automation with end-to-end machine learning
-              and streaming telemetry pipelines.
+              Data Scientist and M.Tech (Data Science &amp; Engineering, BITS Pilani) graduate building end-to-end
+              machine learning, SQL warehousing, Power BI reporting, and real-time streaming pipelines across
+              industries. Backed by 3.5+ years of automotive commercial analytics and Python automation that turn
+              messy operational data into measurable business decisions.
             </p>
+
             <div class="hero-cta-row">
-              <a class="btn btn-primary" href="#projects">Explore Projects ↓</a>
+              <a class="btn btn-primary" href="#projects">
+                <span>Explore Projects</span>
+                <span aria-hidden="true">↓</span>
+              </a>
               <a class="btn btn-secondary" href="https://www.linkedin.com/in/jayhiran24" target="_blank"
-                rel="noopener">LinkedIn ↗</a>
-              <a class="btn btn-secondary" href="mailto:jayhiran24@gmail.com">Email Me ↗</a>
+                rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-secondary" href="mailto:jayhiran24@gmail.com">
+                <span>Email</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <!-- TODO: Upload resume PDF to assets/Jay-Abhay-Hiran-Resume.pdf and replace this button with <a class="btn btn-secondary" href="assets/Jay-Abhay-Hiran-Resume.pdf" download>Download Resume</a> -->
+              <button type="button" class="btn btn-secondary btn-todo" id="resumeTodoBtn"
+                title="TODO: Upload resume PDF to assets/Jay-Abhay-Hiran-Resume.pdf">
+                <span>Download Resume</span>
+                <span class="todo-badge">TODO</span>
+              </button>
             </div>
           </div>
 
-          <!-- PHOTOGRAPH SLOT: Replace image at assets/jay-hiran.jpg or update PORTRAIT_CONFIG below -->
-          <aside class="portrait-card" aria-label="Portrait and academic overview">
-            <div class="portrait-frame">
-              <img id="profilePortrait" src="assets/jay-hiran.jpg"
-                alt="Portrait of Jay Abhay Hiran, Data Scientist and Data Analyst">
+          <aside class="portrait-col" aria-label="Portrait and academic overview">
+            <div class="portrait-wrap">
+              <div class="portrait-offset-frame" aria-hidden="true"></div>
+              <div class="portrait-frame card glow-card">
+                <picture>
+                  <source srcset="assets/jay-hiran.webp" type="image/webp">
+                  <img id="profilePortrait" src="assets/jay-hiran.jpg" width="675" height="900"
+                    alt="Portrait of Jay Abhay Hiran, Data Scientist and Data Analyst" fetchpriority="high"
+                    decoding="async">
+                </picture>
+              </div>
             </div>
             <div class="portrait-caption">
               <strong>M.Tech · Data Science &amp; Engineering</strong>
-              BITS Pilani WILP (2024 – 2026)
+              <span>BITS Pilani WILP (2024 – 2026)</span>
+            </div>
+            <!-- Hand-drawn Annotation 2 -->
+            <div class="annotation annotation-portrait" aria-hidden="true">
+              <span class="annotation-text">automotive roots, ML focus</span>
+              <svg class="annotation-arrow" viewBox="0 0 68 38" width="68" height="38" fill="none">
+                <path class="draw-path" d="M 10 28 C 32 30, 50 20, 58 6" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 50 9 L 59 5 L 60 15" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </div>
           </aside>
         </div>
 
+        <!-- Four Headline Stats -->
         <div class="metrics-row" aria-label="Key career metrics">
-          <div class="metric-item">
-            <div class="metric-value">93<span>%</span></div>
+          <div class="metric-item card glow-card">
+            <div class="metric-value" data-count-type="single" data-target="93" data-suffix="%">93<span>%</span></div>
             <div class="metric-label">Weekly ASN/EDI effort cut (4–5 hrs to under 20 min)</div>
           </div>
-          <div class="metric-item">
-            <div class="metric-value">10 <span>/ 13</span></div>
+
+          <div class="metric-item card glow-card">
+            <div class="metric-value" data-count-type="ratio" data-target="10" data-denominator="13">10 <span>/
+                13</span></div>
             <div class="metric-label">Power BI dashboards built across 13 OEM accounts</div>
           </div>
-          <div class="metric-item">
-            <div class="metric-value">2.70</div>
+
+          <div class="metric-item card glow-card">
+            <div class="metric-value" data-count-type="decimal" data-target="2.70" data-decimals="2">2.70</div>
             <div class="metric-label">Cycle LOCO-CV MAE (R² 0.955) on EV Battery RUL</div>
           </div>
-          <div class="metric-item">
-            <div class="metric-value">0.3–0.7<span>s</span></div>
+
+          <div class="metric-item card glow-card metric-latency-wrap">
+            <div class="metric-value" data-count-type="range" data-start="0.3" data-end="0.7" data-suffix="s">
+              0.3–0.7<span>s</span></div>
             <div class="metric-label">Steady-state Spark Streaming batch latency</div>
+
+            <!-- Hand-drawn Annotation 3 -->
+            <div class="annotation annotation-latency" aria-hidden="true">
+              <svg class="annotation-arrow" viewBox="0 0 82 38" width="82" height="38" fill="none">
+                <path class="draw-path" d="M 10 30 C 32 34, 54 24, 68 8" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 59 9 L 69 7 L 68 17" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="annotation-text">yes, this one is real-time</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="experience">
+    <!-- ==================== FEATURED CASE STUDY ==================== -->
+    <section id="case-study" class="section case-study-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-group">
+          <div>
+            <p class="section-label">Featured Case Study · M.Tech Dissertation</p>
+            <h2>EV Battery Degradation Prediction &amp; Real-Time Monitoring</h2>
+          </div>
+          <div class="case-meta-badges">
+            <span class="status-pill status-gold">Mar 2026 – Sep 2026</span>
+            <span class="status-pill status-muted">BITS Pilani WILP</span>
+          </div>
+        </div>
+
+        <article class="case-shell card glow-card">
+          <div class="case-story-grid">
+            <div class="case-block">
+              <p class="case-block-label">01 · Problem</p>
+              <h3>Silent degradation &amp; brittle cross-chemistry RUL</h3>
+              <p>
+                A battery pack accounts for roughly a third of an EV's cost and degrades silently—State of Health
+                (SoH) is usually inferred from age or mileage rather than live cell behaviour. Furthermore,
+                absolute-cycle Remaining Useful Life (RUL) models trained on one chemistry do not transfer across
+                chemistries (e.g., LCO to NCM, where out-of-domain MAE jumps to 242.1 cycles).
+              </p>
+            </div>
+
+            <div class="case-block">
+              <p class="case-block-label">02 · Approach</p>
+              <h3>Leakage-free modeling, validity gating &amp; dual serving</h3>
+              <p>
+                Built an installable <code>ev_battery</code> package covering 4 datasets—<strong>NASA</strong>,
+                <strong>CALCE</strong>, <strong>XJTU</strong>, and <strong>EV-464</strong> (52,573 EV-464 fleet rows
+                validated at 2.5% SoH MAE). Paired offline XGBoost / Random Forest models (validated via Leave-One-Cell-Out
+                CV) with a live Kafka + Spark Structured Streaming pipeline writing to TimescaleDB, a FastAPI service,
+                and a 5-tab Streamlit dashboard.
+              </p>
+            </div>
+          </div>
+
+          <!-- 03 · Architecture Diagram (Inline SVG) -->
+          <div class="case-arch-wrap">
+            <div class="case-subhead">
+              <p class="case-block-label">03 · Architecture</p>
+              <span class="arch-caption">Dual inference paths: Spark Structured Streaming (0.3–0.7 s/batch) &amp;
+                FastAPI HTTP serving</span>
+            </div>
+
+            <div class="arch-svg-frame">
+              <svg viewBox="0 0 1100 500" width="1100" height="500" role="img"
+                aria-labelledby="archDiagramTitle archDiagramDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="archDiagramTitle">EV Battery RUL &amp; SoH Real-Time Monitoring Architecture</title>
+                <desc id="archDiagramDesc">
+                  Streaming path sends raw telemetry from Kafka producer and topic into Spark Structured Streaming,
+                  which scores SoH, RUL, and anomalies per micro-batch and writes to TimescaleDB. Offline training
+                  builds XGBoost, Random Forest, and Isolation Forest artifacts consumed by both Spark and FastAPI.
+                  The 5-tab Streamlit dashboard reads live data from TimescaleDB and what-if predictions from FastAPI.
+                </desc>
+                <defs>
+                  <marker id="archArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5"
+                    orient="auto-start-reverse">
+                    <path d="M0,1 L9,5 L0,9 z" fill="#A6A6A6" />
+                  </marker>
+                  <marker id="archArrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5"
+                    markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,1 L9,5 L0,9 z" fill="#D4A52C" />
+                  </marker>
+                </defs>
+
+                <!-- Background panel -->
+                <rect x="0" y="0" width="1100" height="500" rx="10" fill="#121418" />
+
+                <!-- Lane Labels -->
+                <text x="24" y="28" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="11"
+                  font-weight="600" letter-spacing="1.2">STREAMING PATH</text>
+                <text x="24" y="244" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
+                  font-weight="600" letter-spacing="1.2">OFFLINE TRAINING &amp; ARTIFACTS</text>
+                <text x="348" y="380" fill="#A6A6A6" font-family="JetBrains Mono, monospace" font-size="11"
+                  font-weight="600" letter-spacing="1.2">SERVING &amp; UI</text>
+
+                <!-- RAW Telemetry -->
+                <rect x="24" y="44" width="160" height="96" rx="8" fill="#1C2026" stroke="#303238" stroke-width="1.2" />
+                <text x="104" y="72" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Raw Telemetry</text>
+                <text x="104" y="94" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                  text-anchor="middle">NASA · CALCE · XJTU</text>
+                <text x="104" y="111" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                  text-anchor="middle">EV-464 (V, I, T, cap)</text>
+                <text x="104" y="128" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.5"
+                  text-anchor="middle">no pre-leaked features</text>
+
+                <!-- Kafka Producer -->
+                <rect x="220" y="44" width="132" height="96" rx="8" fill="#1C2026" stroke="#303238"
+                  stroke-width="1.2" />
+                <text x="286" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Kafka</text>
+                <text x="286" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Producer</text>
+
+                <!-- Kafka Topic -->
+                <rect x="388" y="44" width="126" height="96" rx="8" fill="#1C2026" stroke="#303238"
+                  stroke-width="1.2" />
+                <text x="451" y="84" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Kafka</text>
+                <text x="451" y="103" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Topic</text>
+
+                <!-- Spark Structured Streaming -->
+                <rect x="550" y="36" width="268" height="156" rx="8" fill="#1C2026" stroke="#D4A52C"
+                  stroke-width="1.5" />
+                <text x="684" y="61" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="14"
+                  font-weight="600" text-anchor="middle">Spark Structured Streaming</text>
+                <text x="568" y="84" fill="#F3F0E8" font-family="Inter, sans-serif" font-size="11">per micro-batch
+                  (~0.3–0.7 s):</text>
+                <text x="574" y="105" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Live SoH from
+                  registration table</text>
+                <text x="574" y="124" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Rolling features
+                  seeded from DB</text>
+                <text x="574" y="143" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• In-stream
+                  validity-gated scoring</text>
+                <text x="574" y="162" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8">• Early-warning
+                  EOL alert emission</text>
+
+                <!-- TimescaleDB -->
+                <rect x="854" y="36" width="222" height="156" rx="8" fill="#1C2026" stroke="#303238"
+                  stroke-width="1.2" />
+                <text x="965" y="61" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="14"
+                  font-weight="600" text-anchor="middle">TimescaleDB</text>
+                <text x="872" y="88" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                  font-size="11">battery_features</text>
+                <text x="880" y="106" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5">(+ pred_soh,
+                  pred_rul, anomaly)</text>
+                <text x="872" y="132" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                  font-size="11">battery_alerts</text>
+                <text x="872" y="156" fill="#D4A52C" font-family="JetBrains Mono, monospace"
+                  font-size="11">pipeline_metrics</text>
+
+                <!-- Streaming Arrows -->
+                <line x1="184" y1="92" x2="216" y2="92" stroke="#A6A6A6" stroke-width="1.5"
+                  marker-end="url(#archArrow)" />
+                <line x1="352" y1="92" x2="384" y2="92" stroke="#A6A6A6" stroke-width="1.5"
+                  marker-end="url(#archArrow)" />
+                <line x1="514" y1="92" x2="546" y2="92" stroke="#D4A52C" stroke-width="1.6"
+                  marker-end="url(#archArrowGold)" />
+                <line x1="818" y1="108" x2="850" y2="108" stroke="#D4A52C" stroke-width="1.6"
+                  marker-end="url(#archArrowGold)" />
+
+                <!-- Offline Training -->
+                <rect x="24" y="258" width="268" height="104" rx="8" fill="#1C2026" stroke="#303238"
+                  stroke-width="1.2" />
+                <text x="158" y="282" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Offline Training &amp; Validation</text>
+                <text x="42" y="305" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• XGBoost / RF RUL
+                  &amp; XGBoost SoH</text>
+                <text x="42" y="324" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• LOCO-CV &amp;
+                  5-seed checks</text>
+                <text x="42" y="343" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">• Isolation Forest +
+                  SoH monitor</text>
+
+                <!-- Model Artifacts -->
+                <rect x="348" y="258" width="248" height="104" rx="8" fill="#1C2026" stroke="#9B741F"
+                  stroke-width="1.4" />
+                <text x="472" y="288" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Model Artifacts +</text>
+                <text x="472" y="308" fill="#F2C75C" font-family="JetBrains Mono, monospace" font-size="12"
+                  text-anchor="middle">cell_reference.parquet</text>
+                <text x="472" y="334" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.8"
+                  text-anchor="middle">Per-cell registration &amp; validity gate</text>
+
+                <line x1="292" y1="310" x2="344" y2="310" stroke="#A6A6A6" stroke-width="1.5"
+                  marker-end="url(#archArrow)" />
+
+                <!-- Artifact dashed lines to Spark and FastAPI -->
+                <path d="M 472 258 L 472 218 L 684 218 L 684 196" fill="none" stroke="#D4A52C" stroke-width="1.5"
+                  stroke-dasharray="5,4" marker-end="url(#archArrowGold)" />
+                <path d="M 472 362 L 472 390" fill="none" stroke="#D4A52C" stroke-width="1.5" stroke-dasharray="5,4"
+                  marker-end="url(#archArrowGold)" />
+
+                <!-- FastAPI -->
+                <rect x="348" y="394" width="248" height="84" rx="8" fill="#1C2026" stroke="#303238"
+                  stroke-width="1.2" />
+                <text x="472" y="418" fill="#F3F0E8" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">FastAPI Service</text>
+                <text x="472" y="440" fill="#D4A52C" font-family="JetBrains Mono, monospace" font-size="9.8"
+                  text-anchor="middle">/predict · /predict/soh · /predict/anomaly</text>
+                <text x="472" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="10.5"
+                  text-anchor="middle">External consumers &amp; What-if scoring</text>
+
+                <!-- Streamlit Dashboard -->
+                <rect x="664" y="394" width="320" height="84" rx="8" fill="#1C2026" stroke="#D4A52C"
+                  stroke-width="1.4" />
+                <text x="824" y="420" fill="#F2C75C" font-family="Space Grotesk, sans-serif" font-size="13.5"
+                  font-weight="600" text-anchor="middle">Streamlit Dashboard (5 Tabs)</text>
+                <text x="824" y="442" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                  text-anchor="middle">LIVE = TimescaleDB · REPLAY = Parquet</text>
+                <text x="824" y="460" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11"
+                  text-anchor="middle">What-if = FastAPI · Fleet, Cell, Alerts, EV-464</text>
+
+                <!-- Serving Arrows -->
+                <line x1="596" y1="436" x2="660" y2="436" stroke="#A6A6A6" stroke-width="1.5"
+                  marker-end="url(#archArrow)" />
+                <path d="M 965 192 L 965 370 L 824 370 L 824 390" fill="none" stroke="#D4A52C" stroke-width="1.5"
+                  marker-end="url(#archArrowGold)" />
+
+                <!-- Legend -->
+                <line x1="24" y1="452" x2="54" y2="452" stroke="#A6A6A6" stroke-width="1.5"
+                  marker-end="url(#archArrow)" />
+                <text x="64" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Data / query
+                  flow</text>
+                <line x1="184" y1="452" x2="214" y2="452" stroke="#D4A52C" stroke-width="1.5" stroke-dasharray="5,4"
+                  marker-end="url(#archArrowGold)" />
+                <text x="224" y="456" fill="#A6A6A6" font-family="Inter, sans-serif" font-size="11">Model artifacts</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 04 · Results Table -->
+          <div class="case-results-wrap">
+            <div class="case-subhead">
+              <p class="case-block-label">04 · Results</p>
+              <span class="arch-caption">Held-out split: 2.32 MAE vs 5.26 linear baseline · EV-464: 52,573 fleet rows
+                (2.5% MAE)</span>
+            </div>
+
+            <div class="results-table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Target</th>
+                    <th scope="col">Result</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>RUL MAE &lt; 30 cycles</td>
+                    <td class="mono-cell">2.32 (served split), 2.70 (LOCO-CV, headline)</td>
+                    <td>
+                      <span class="status-cell">
+                        <span class="status-dot status-dot-pass" aria-hidden="true"></span>
+                        <span>Pass</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>SoH RMSE &lt; 2%</td>
+                    <td class="mono-cell">2.29%</td>
+                    <td>
+                      <span class="status-cell status-cell-muted">
+                        <span class="status-dot status-dot-miss" aria-hidden="true"></span>
+                        <span>Marginal miss</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Anomaly F1 &gt; 0.82</td>
+                    <td class="mono-cell">0.13; early-warning monitor at 100% coverage</td>
+                    <td>
+                      <span class="status-cell status-cell-muted">
+                        <span class="status-dot status-dot-miss" aria-hidden="true"></span>
+                        <span>Not met</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>End-to-end latency &lt; 3 s/batch</td>
+                    <td class="mono-cell">~0.3–0.7 s/batch steady state</td>
+                    <td>
+                      <span class="status-cell">
+                        <span class="status-dot status-dot-pass" aria-hidden="true"></span>
+                        <span>Pass</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Hand-drawn Annotation 4 -->
+            <div class="annotation annotation-results" aria-hidden="true">
+              <svg class="annotation-arrow" viewBox="0 0 88 38" width="88" height="38" fill="none">
+                <path class="draw-path" d="M 80 28 C 52 30, 30 22, 12 8" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 21 9 L 11 7 L 13 17" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="annotation-text">honest numbers, misses included</span>
+            </div>
+
+            <div class="honest-note">
+              <h4>Why the anomaly F1 target was the wrong bar</h4>
+              <p>
+                None of the battery datasets include true fault labels. Two unsupervised Isolation Forest variants
+                (sudden-fade and warning-band heuristics) capped at <strong>0.13 F1</strong> across contamination
+                settings—a labelling gap, not a tuning problem. Operationally, the system relies on a deterministic SoH
+                early-warning threshold monitor that achieved <strong>100% coverage</strong> with a <strong>33-cycle
+                  median lead</strong> across 31 EOL cells.
+                <a href="https://github.com/JayHiran24/EV-Battery-Project/blob/main/docs/evaluation.md" target="_blank"
+                  rel="noopener noreferrer">Read full breakdown in <code>docs/evaluation.md</code> ↗</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="case-footer">
+            <div class="ptags" aria-label="Case study technologies">
+              <span class="ptag">Python</span>
+              <span class="ptag">XGBoost</span>
+              <span class="ptag">Random Forest</span>
+              <span class="ptag">PySpark</span>
+              <span class="ptag">Kafka</span>
+              <span class="ptag">TimescaleDB</span>
+              <span class="ptag">FastAPI</span>
+              <span class="ptag">Streamlit</span>
+              <span class="ptag">SHAP</span>
+            </div>
+            <div class="case-links">
+              <a class="plink" href="https://github.com/JayHiran24/EV-Battery-Project" target="_blank"
+                rel="noopener noreferrer">View Repository ↗</a>
+              <a class="plink" href="https://github.com/JayHiran24/EV-Battery-Project/blob/main/docs/evaluation.md"
+                target="_blank" rel="noopener noreferrer">docs/evaluation.md ↗</a>
+              <a class="plink" href="https://github.com/JayHiran24/EV-Battery-Project/blob/main/docs/architecture.md"
+                target="_blank" rel="noopener noreferrer">docs/architecture.md ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE DECK ==================== -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header reveal-group">
           <div>
             <p class="section-label">Career Track</p>
             <h2>Professional Experience</h2>
           </div>
-          <p class="section-subtitle">Blending data analysis, business intelligence, and Python automation across supply
-            chain and automotive manufacturing.</p>
+          <p class="section-subtitle">
+            Blending data analysis, business intelligence, and Python automation across supply chain and automotive
+            manufacturing.
+          </p>
         </div>
 
-        <div class="timeline">
-          <article class="exp-item">
-            <div class="exp-meta">
-              <span class="exp-date">Jan 2026 – Present</span>
-              <div class="exp-company">AA Infinite Global Alliance</div>
-              <div class="exp-location">Pune, India</div>
-              <span class="exp-dept">Automation &amp; Data</span>
-            </div>
-            <div class="exp-body">
-              <h3>Technical &amp; Automation Engineer</h3>
-              <ul class="exp-bullets">
-                <li>Engineered a six-step Python workflow for web-based ASN/EDI data retrieval and Excel-ready
-                  transformation, cutting weekly manual preparation from <strong>4–5 hours to under 20 minutes (~93%
-                    reduction)</strong> while retaining a human verification gate before master-workbook entry.</li>
-                <li>Automated management reporting workbooks to dynamically refresh operational KPIs from master
-                  datasets on workbook open.</li>
-                <li>Developing OCR-based extraction workflows for structured invoice fields and analyzing warehouse
-                  inventory logs to identify dead-stock patterns and operational anomalies.</li>
-              </ul>
-            </div>
-          </article>
+        <!-- Hand-drawn Annotation 5 -->
+        <div class="annotation annotation-deck" aria-hidden="true">
+          <span class="annotation-text">click any card to pull it out</span>
+          <svg class="annotation-arrow" viewBox="0 0 86 38" width="86" height="38" fill="none">
+            <path class="draw-path" d="M 12 8 C 38 6, 62 14, 74 30" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path class="draw-path" d="M 65 29 L 75 32 L 74 21" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
 
-          <article class="exp-item">
-            <div class="exp-meta">
-              <span class="exp-date">Mar 2023 – Oct 2025</span>
-              <div class="exp-company">Linamar Corporation</div>
-              <div class="exp-location">Pune, India</div>
-              <span class="exp-dept">BI &amp; Commercial Analytics</span>
-            </div>
-            <div class="exp-body">
-              <h3>Sales Analyst</h3>
-              <ul class="exp-bullets">
-                <li>Built and maintained <strong>10 interconnected Power BI dashboards</strong> tracking raw-material
-                  pricing indices, OEM market share, and demand patterns across passenger, commercial, two-wheeler, and
-                  three-wheeler segments.</li>
-                <li>Analyzed monthly <strong>SIAM/ACMA</strong> sales, production, and export datasets alongside
-                  <strong>S&amp;P Global</strong> production forecasts to guide commercial targeting across <strong>13
-                    OEM and Tier-1 accounts</strong>.</li>
-                <li>Managed customer raw-material pricing models in advanced Excel master workbooks and tracked London
-                  Metal Exchange (LME) aluminium (A356 alloy) indices for quarterly price settlements.</li>
-              </ul>
-            </div>
-          </article>
+        <div class="experience-stage" id="experienceStage">
+          <!-- Vertical progressive gold timeline line -->
+          <div class="exp-timeline-track" aria-hidden="true">
+            <div class="exp-timeline-fill" id="expTimelineFill"></div>
+          </div>
 
-          <article class="exp-item">
-            <div class="exp-meta">
-              <span class="exp-date">Jun 2022 – Nov 2022</span>
-              <div class="exp-company">Tata Motors</div>
-              <div class="exp-detail-line">PV Engine Plant</div>
-              <div class="exp-location">Pune, India</div>
-              <span class="exp-dept">Production Engineering</span>
-            </div>
-            <div class="exp-body">
-              <h3>Engineering Intern</h3>
-              <ul class="exp-bullets">
-                <li>Executed root-cause failure analysis using <strong>HIRA</strong> and <strong>5S / Poka-yoke</strong>
-                  methodologies across passenger vehicle diesel engine assembly operations.</li>
-                <li>Standardized QA inspection checklists and supported crankshaft and connecting-rod failure analysis to
-                  reduce recurring assembly defects.</li>
-              </ul>
-            </div>
-          </article>
+          <div class="exp-deck" id="expDeck">
+            <!-- Card 1 -->
+            <article class="exp-deck-card card glow-card is-open" data-deck-index="0">
+              <div class="exp-node" aria-hidden="true"></div>
+              <button type="button" class="exp-deck-trigger" aria-expanded="true" aria-controls="exp-panel-0"
+                id="exp-btn-0">
+                <span class="exp-trigger-meta">
+                  <span class="exp-date">Jan 2026 – Present</span>
+                  <span class="exp-dept">Automation &amp; Data</span>
+                </span>
+                <span class="exp-trigger-main">
+                  <span class="exp-role-title">Technical &amp; Automation Engineer</span>
+                  <span class="exp-company-line">AA Infinite Global Alliance · Pune, India</span>
+                </span>
+                <span class="exp-trigger-indicator" aria-hidden="true">
+                  <span class="exp-metric-badge">~93% effort cut</span>
+                  <svg class="exp-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="exp-deck-collapse" id="exp-panel-0" role="region" aria-labelledby="exp-btn-0">
+                <div class="exp-deck-collapse-inner">
+                  <ul class="exp-bullets">
+                    <li>Engineered a six-step Python workflow for web-based ASN/EDI data retrieval and Excel-ready
+                      transformation, cutting weekly manual preparation from <strong>4–5 hours to under 20 minutes
+                        (~93% reduction)</strong> while retaining a human verification gate before master-workbook
+                      entry.</li>
+                    <li>Automated management reporting workbooks to dynamically refresh operational KPIs from master
+                      datasets on workbook open.</li>
+                    <li>Developing OCR-based extraction workflows for structured invoice fields and analyzing warehouse
+                      inventory logs to identify dead-stock patterns and operational anomalies.</li>
+                  </ul>
+                  <div class="exp-tools">
+                    <span class="ptag">Python</span>
+                    <span class="ptag">Selenium</span>
+                    <span class="ptag">OpenPyXL</span>
+                    <span class="ptag">Tesseract OCR</span>
+                    <span class="ptag">ASN/EDI</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="exp-deck-card card glow-card" data-deck-index="1">
+              <div class="exp-node" aria-hidden="true"></div>
+              <button type="button" class="exp-deck-trigger" aria-expanded="false" aria-controls="exp-panel-1"
+                id="exp-btn-1">
+                <span class="exp-trigger-meta">
+                  <span class="exp-date">Mar 2023 – Oct 2025</span>
+                  <span class="exp-dept">BI &amp; Commercial Analytics</span>
+                </span>
+                <span class="exp-trigger-main">
+                  <span class="exp-role-title">Sales Analyst</span>
+                  <span class="exp-company-line">Linamar Corporation · Pune, India</span>
+                </span>
+                <span class="exp-trigger-indicator" aria-hidden="true">
+                  <span class="exp-metric-badge">10 BI dashboards</span>
+                  <svg class="exp-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="exp-deck-collapse" id="exp-panel-1" role="region" aria-labelledby="exp-btn-1">
+                <div class="exp-deck-collapse-inner">
+                  <ul class="exp-bullets">
+                    <li>Built and maintained <strong>10 interconnected Power BI dashboards</strong> tracking raw-material
+                      pricing indices, OEM market share, and demand patterns across passenger, commercial, two-wheeler,
+                      and three-wheeler segments.</li>
+                    <li>Analyzed monthly <strong>SIAM/ACMA</strong> sales, production, and export datasets alongside
+                      <strong>S&amp;P Global</strong> production forecasts to guide commercial targeting across
+                      <strong>13 OEM and Tier-1 accounts</strong>.</li>
+                    <li>Managed customer raw-material pricing models in advanced Excel master workbooks and tracked
+                      London Metal Exchange (LME) aluminium (A356 alloy) indices for quarterly price settlements.</li>
+                  </ul>
+                  <div class="exp-tools">
+                    <span class="ptag">Power BI (DAX)</span>
+                    <span class="ptag">Advanced Excel</span>
+                    <span class="ptag">SIAM / ACMA</span>
+                    <span class="ptag">S&amp;P Global</span>
+                    <span class="ptag">LME A356</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="exp-deck-card card glow-card" data-deck-index="2">
+              <div class="exp-node" aria-hidden="true"></div>
+              <button type="button" class="exp-deck-trigger" aria-expanded="false" aria-controls="exp-panel-2"
+                id="exp-btn-2">
+                <span class="exp-trigger-meta">
+                  <span class="exp-date">Jun 2022 – Nov 2022</span>
+                  <span class="exp-dept">Production Engineering</span>
+                </span>
+                <span class="exp-trigger-main">
+                  <span class="exp-role-title">Engineering Intern</span>
+                  <span class="exp-company-line">Tata Motors · PV Engine Plant · Pune, India</span>
+                </span>
+                <span class="exp-trigger-indicator" aria-hidden="true">
+                  <span class="exp-metric-badge">PV Engine QA</span>
+                  <svg class="exp-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="exp-deck-collapse" id="exp-panel-2" role="region" aria-labelledby="exp-btn-2">
+                <div class="exp-deck-collapse-inner">
+                  <ul class="exp-bullets">
+                    <li>Executed root-cause failure analysis using <strong>HIRA</strong> and <strong>5S /
+                        Poka-yoke</strong> methodologies across passenger vehicle diesel engine assembly operations.</li>
+                    <li>Standardized QA inspection checklists and supported crankshaft and connecting-rod failure
+                      analysis to reduce recurring assembly defects.</li>
+                  </ul>
+                  <div class="exp-tools">
+                    <span class="ptag">HIRA</span>
+                    <span class="ptag">5S / Poka-yoke</span>
+                    <span class="ptag">Root-Cause Analysis</span>
+                    <span class="ptag">QA Standardization</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <!-- ==================== PROJECTS GRID ==================== -->
+    <section id="projects" class="section projects-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-group">
           <div>
             <p class="section-label">Portfolio &amp; Case Studies</p>
             <h2>Selected Projects</h2>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
-            <button class="filter-btn active" data-filter="all">All (5)</button>
-            <button class="filter-btn" data-filter="ds">Data Science &amp; ML</button>
-            <button class="filter-btn" data-filter="da">Data Analytics &amp; BI</button>
-            <button class="filter-btn" data-filter="de">Data Engineering</button>
+            <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="ds">Data Science &amp; ML</button>
+            <button type="button" class="filter-btn" data-filter="da">Data Analytics &amp; BI</button>
+            <button type="button" class="filter-btn" data-filter="de">Data Engineering</button>
           </div>
         </div>
 
+        <p class="projects-hint">
+          Hover, focus, or tap any card to slide open the inside story. See the
+          <a href="#case-study">EV Battery RUL case study above</a> for the flagship streaming ML system.
+        </p>
+
         <div class="projects-grid">
-          <!-- Featured Project: EV Battery -->
-          <article class="project-card featured" data-tags="ds de">
-            <div>
-              <div class="project-top">
-                <span class="status-pill status-live">Featured · Live on GitHub · M.Tech Dissertation</span>
-                <span class="project-date">Mar 2026 – Sep 2026</span>
+          <!-- Project 1: Used Car -->
+          <article class="project-card card glow-card reveal-card" data-tags="da" tabindex="0">
+            <div class="project-top">
+              <span class="status-pill status-gold">Live App &amp; GitHub</span>
+              <span class="project-date">Jan 2026 – Mar 2026</span>
+            </div>
+
+            <div class="card-reveal-stage">
+              <div class="card-face-default">
+                <h3 class="project-title">Indian Used-Car Market Analysis Dashboard</h3>
+                <p class="project-summary-line">
+                  Interactive Streamlit EDA dashboard analyzing 301 CarDekho vehicle listings for resale drivers.
+                </p>
+                <span class="reveal-cue" aria-hidden="true">Inside story ↑</span>
               </div>
-              <h3 class="project-title">EV Battery Degradation Prediction &amp; Real-Time Monitoring Pipeline</h3>
-              <p class="project-desc">
-                End-to-end streaming ML prototype that replays cell telemetry through Kafka and Spark Structured
-                Streaming, persists rolling state and alerts to TimescaleDB, and serves Remaining Useful Life (RUL) and
-                State of Health (SoH) predictions via FastAPI and a 5-tab Streamlit control panel.
-              </p>
 
-              <div class="featured-details">
-                <div class="pipeline-row" aria-label="Data pipeline architecture">
-                  <span class="pipeline-label">Pipeline:</span>
-                  <span class="pipe-step">Telemetry Replay</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-step">Apache Kafka</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-step">Spark Structured Streaming</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-step">TimescaleDB</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-step">FastAPI &amp; Streamlit</span>
-                </div>
-
-                <div class="featured-metrics">
-                  <div class="f-metric">
-                    <strong>2.70 cycles MAE</strong>
-                    <span>NASA 4°C LOCO-CV (R² 0.955)</span>
-                  </div>
-                  <div class="f-metric">
-                    <strong>2.32 cycles MAE</strong>
-                    <span>Held-out split vs 5.26 baseline</span>
-                  </div>
-                  <div class="f-metric">
-                    <strong>1.93% SoH MAE</strong>
-                    <span>52,573 EV-464 fleet rows (2.5% MAE)</span>
-                  </div>
-                  <div class="f-metric">
-                    <strong>0.3–0.7s / batch</strong>
-                    <span>100% EOL monitor (33-cycle lead)</span>
-                  </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Stack &amp; Feature Engineering</p>
+                <p class="story-body">
+                  Engineered <code>Car_Age</code> and normalized <code>Brand</code> features, cached Pandas pipelines
+                  (<code>@st.cache_data</code>), KDE curves, fuel-type box plots, and top-10 brand resale rankings across
+                  301 listings.
+                </p>
+                <div class="ptags">
+                  <span class="ptag">Python</span>
+                  <span class="ptag">Pandas</span>
+                  <span class="ptag">Streamlit</span>
+                  <span class="ptag">Seaborn</span>
+                  <span class="ptag">Matplotlib</span>
                 </div>
               </div>
             </div>
 
             <div class="project-footer">
-              <div class="ptags">
-                <span class="ptag">Python</span>
-                <span class="ptag">XGBoost</span>
-                <span class="ptag">PySpark</span>
-                <span class="ptag">Kafka</span>
-                <span class="ptag">TimescaleDB</span>
-                <span class="ptag">FastAPI</span>
-                <span class="ptag">Streamlit</span>
-                <span class="ptag">SHAP</span>
-              </div>
-              <div class="project-links">
-                <a class="plink" href="https://github.com/JayHiran24/EV-Battery-Project" target="_blank"
-                  rel="noopener">View Repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Used Car -->
-          <article class="project-card" data-tags="da">
-            <div>
-              <div class="project-top">
-                <span class="status-pill status-live">Live App &amp; GitHub</span>
-                <span class="project-date">Jan 2026 – Mar 2026</span>
-              </div>
-              <h3 class="project-title">Indian Used-Car Market Analysis Dashboard</h3>
-              <p class="project-desc">
-                Exploratory data analysis and interactive Streamlit dashboard across 301 CarDekho vehicle listings.
-                Engineered <code>Car_Age</code> and normalized <code>Brand</code> features, cached Pandas pipelines
-                (<code>@st.cache_data</code>), KDE curves, fuel-type box plots, and top-10 brand resale rankings.
-              </p>
-            </div>
-            <div class="project-footer">
-              <div class="ptags">
-                <span class="ptag">Python</span>
-                <span class="ptag">Pandas</span>
-                <span class="ptag">Streamlit</span>
-                <span class="ptag">Seaborn</span>
-                <span class="ptag">Matplotlib</span>
-              </div>
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
               <div class="project-links">
                 <a class="plink" href="https://github.com/JayHiran24/used-car-analysis" target="_blank"
-                  rel="noopener">GitHub ↗</a>
+                  rel="noopener noreferrer">GitHub ↗</a>
                 <a class="plink" href="https://jayhiran24-used-car-analysis-io.streamlit.app" target="_blank"
-                  rel="noopener">Live Dashboard ↗</a>
+                  rel="noopener noreferrer">Live Dashboard ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- Project 3: Steam Games PySpark -->
-          <article class="project-card" data-tags="ds de">
-            <div>
-              <div class="project-top">
-                <span class="status-pill status-case">Big Data ML Case Study</span>
-                <span class="project-date">PySpark 4.1.1</span>
-              </div>
-              <h3 class="project-title">Steam Games Sentiment Classification (PySpark MLlib)</h3>
-              <p class="project-desc">
-                Batch distributed classification pipeline on 89,618 Steam records (468 MB). Diagnosed and fixed a
-                zero-collapse <code>peak_ccu</code> IQR bug and pre-split leakage using <code>log1p</code> transforms;
-                <code>GBTClassifier</code> achieved 0.8351 ROC-AUC, 0.7624 weighted F1, and 1.83× higher minority recall
-                than Random Forest.
-              </p>
+          <!-- Project 2: Steam Games PySpark -->
+          <article class="project-card card glow-card reveal-card" data-tags="ds de" tabindex="0">
+            <div class="project-top">
+              <span class="status-pill status-muted">Big Data ML Case Study</span>
+              <span class="project-date">PySpark 4.1.1</span>
             </div>
-            <div class="project-footer">
-              <div class="ptags">
-                <span class="ptag">PySpark MLlib</span>
-                <span class="ptag">GBTClassifier</span>
-                <span class="ptag">Random Forest</span>
-                <span class="ptag">Spark SQL</span>
+
+            <div class="card-reveal-stage">
+              <div class="card-face-default">
+                <h3 class="project-title">Steam Games Sentiment Classification (PySpark MLlib)</h3>
+                <p class="project-summary-line">
+                  Batch distributed classification pipeline on 89,618 Steam records (468 MB).
+                </p>
+                <span class="reveal-cue" aria-hidden="true">Inside story ↑</span>
               </div>
+
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Bug Fix &amp; Metrics</p>
+                <p class="story-body">
+                  Diagnosed and fixed a zero-collapse <code>peak_ccu</code> IQR bug and pre-split leakage using
+                  <code>log1p</code> transforms; <code>GBTClassifier</code> achieved 0.8351 ROC-AUC, 0.7624 weighted
+                  F1, and 1.83× higher minority recall than Random Forest.
+                </p>
+                <div class="ptags">
+                  <span class="ptag">PySpark MLlib</span>
+                  <span class="ptag">GBTClassifier</span>
+                  <span class="ptag">Random Forest</span>
+                  <span class="ptag">Spark SQL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
               <div class="project-links">
+                <!-- TODO: Add GitHub repo link once steam-games-classification-pyspark is pushed publicly -->
                 <span class="plink-muted">71,673 Train / 17,945 Test</span>
               </div>
             </div>
           </article>
 
-          <!-- Project 4: Loan Propensity -->
-          <article class="project-card" data-tags="ds">
-            <div>
-              <div class="project-top">
-                <span class="status-pill status-case">Applied ML Case Study</span>
-                <span class="project-date">Scikit-learn</span>
-              </div>
-              <h3 class="project-title">Consumer Loan Propensity &amp; Feature Engineering Engine</h3>
-              <p class="project-desc">
-                Leakage-free binary classification pipeline across 5,000 retail banking profiles (9.6% minority class)
-                with custom liquidity ratios inside <code>sklearn.pipeline.Pipeline</code> and 5-fold StratifiedKFold CV.
-                Random Forest achieved 0.9738 F1, 0.9992 ROC-AUC, and 99.50% test accuracy (93/96 buyers captured).
-              </p>
+          <!-- Project 3: Loan Propensity -->
+          <article class="project-card card glow-card reveal-card" data-tags="ds" tabindex="0">
+            <div class="project-top">
+              <span class="status-pill status-muted">Applied ML Case Study</span>
+              <span class="project-date">Scikit-learn</span>
             </div>
-            <div class="project-footer">
-              <div class="ptags">
-                <span class="ptag">Scikit-learn</span>
-                <span class="ptag">Random Forest</span>
-                <span class="ptag">GridSearchCV</span>
-                <span class="ptag">PR-AUC</span>
+
+            <div class="card-reveal-stage">
+              <div class="card-face-default">
+                <h3 class="project-title">Consumer Loan Propensity &amp; Feature Engineering Engine</h3>
+                <p class="project-summary-line">
+                  Leakage-free binary classification pipeline across 5,000 retail banking profiles.
+                </p>
+                <span class="reveal-cue" aria-hidden="true">Inside story ↑</span>
               </div>
+
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Imbalanced Learning</p>
+                <p class="story-body">
+                  Handled 9.6% minority class with custom liquidity ratios inside
+                  <code>sklearn.pipeline.Pipeline</code> and 5-fold StratifiedKFold CV. Random Forest achieved 0.9738 F1,
+                  0.9992 ROC-AUC, and 99.50% test accuracy (93/96 buyers captured).
+                </p>
+                <div class="ptags">
+                  <span class="ptag">Scikit-learn</span>
+                  <span class="ptag">Random Forest</span>
+                  <span class="ptag">GridSearchCV</span>
+                  <span class="ptag">PR-AUC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
               <div class="project-links">
+                <!-- TODO: Add GitHub repo link once loan-propensity-prediction is pushed publicly -->
                 <span class="plink-muted">OOF Threshold Verified</span>
               </div>
             </div>
           </article>
 
-          <!-- Project 5: Retail Inventory Star Schema -->
-          <article class="project-card" data-tags="da de">
-            <div>
-              <div class="project-top">
-                <span class="status-pill status-case">SQL &amp; ETL Case Study</span>
-                <span class="project-date">PostgreSQL · SQLite</span>
-              </div>
-              <h3 class="project-title">Retail Inventory Star Schema &amp; Python ETL Pipeline</h3>
-              <p class="project-desc">
-                Designed a 5-table dimensional Star Schema (<code>dim_date</code>, <code>dim_product</code>,
-                <code>dim_store</code>, <code>dim_supplier</code>, <code>fact_inventory</code>) with 13 B-tree indexes
-                and domain constraints. Built a 6-stage Python ETL cleaning 821 raw rows into 811 verified records with
-                zero FK violations ($1.44M tracked revenue).
-              </p>
+          <!-- Project 4: Retail Inventory Star Schema -->
+          <article class="project-card card glow-card reveal-card" data-tags="da de" tabindex="0">
+            <div class="project-top">
+              <span class="status-pill status-muted">SQL &amp; ETL Case Study</span>
+              <span class="project-date">PostgreSQL · SQLite</span>
             </div>
-            <div class="project-footer">
-              <div class="ptags">
-                <span class="ptag">PostgreSQL DDL</span>
-                <span class="ptag">Star Schema</span>
-                <span class="ptag">Python ETL</span>
-                <span class="ptag">SQLite</span>
+
+            <div class="card-reveal-stage">
+              <div class="card-face-default">
+                <h3 class="project-title">Retail Inventory Star Schema &amp; Python ETL Pipeline</h3>
+                <p class="project-summary-line">
+                  5-table dimensional Star Schema and 6-stage Python ETL tracking $1.44M revenue.
+                </p>
+                <span class="reveal-cue" aria-hidden="true">Inside story ↑</span>
               </div>
+
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Warehousing &amp; Integrity</p>
+                <p class="story-body">
+                  Designed <code>dim_date</code>, <code>dim_product</code>, <code>dim_store</code>,
+                  <code>dim_supplier</code>, and <code>fact_inventory</code> with 13 B-tree indexes and domain
+                  constraints. Cleaned 821 raw rows into 811 verified records with zero FK violations.
+                </p>
+                <div class="ptags">
+                  <span class="ptag">PostgreSQL DDL</span>
+                  <span class="ptag">Star Schema</span>
+                  <span class="ptag">Python ETL</span>
+                  <span class="ptag">SQLite</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
               <div class="project-links">
+                <!-- TODO: Add GitHub repo link once retail-inventory-star-schema-etl is pushed publicly -->
                 <span class="plink-muted">13 Indexes · 0 FK Violations</span>
               </div>
             </div>
@@ -1446,89 +902,209 @@
       </div>
     </section>
 
-    <section id="skills">
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="section skills-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-group">
           <div>
             <p class="section-label">Technical Stack</p>
             <h2>Skills &amp; Competencies</h2>
           </div>
-          <p class="section-subtitle">Production-minded tooling bridging statistical modeling, SQL warehousing, BI
-            storytelling, and Python automation.</p>
+          <p class="section-subtitle">
+            Production-minded tooling bridging statistical modeling, SQL warehousing, BI storytelling, and Python
+            automation.
+          </p>
         </div>
 
         <div class="skills-grid">
-          <div class="skill-group">
-            <div class="skill-group-head">
-              <h3 class="skill-group-title">Programming &amp; Databases</h3>
-              <span class="skill-group-sub">Core</span>
+          <!-- Group 1: Languages -->
+          <article class="skill-card card glow-card reveal-card" tabindex="0">
+            <div class="skill-card-head">
+              <div>
+                <h3>Languages &amp; Databases</h3>
+                <p class="skill-one-line">Core querying, vectorized analytics, and time-series storage.</p>
+              </div>
+              <span class="skill-group-sub">Languages</span>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag core">Python</span>
-              <span class="skill-tag core">SQL (Window Functions, CTEs)</span>
-              <span class="skill-tag core">Pandas &amp; NumPy</span>
-              <span class="skill-tag">SciPy &amp; PyArrow</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">TimescaleDB</span>
-              <span class="skill-tag">Advanced Excel (Power Query, VBA)</span>
-            </div>
-          </div>
 
-          <div class="skill-group">
-            <div class="skill-group-head">
-              <h3 class="skill-group-title">Machine Learning &amp; Statistics</h3>
-              <span class="skill-group-sub">Modeling</span>
+            <div class="card-reveal-stage skill-stage">
+              <div class="card-face-default">
+                <div class="skill-chips">
+                  <span class="skill-chip glow-chip core">Python</span>
+                  <span class="skill-chip glow-chip core">SQL (Window Functions, CTEs)</span>
+                  <span class="skill-chip glow-chip">Pandas &amp; NumPy</span>
+                  <span class="skill-chip glow-chip">SciPy &amp; PyArrow</span>
+                  <span class="skill-chip glow-chip">PostgreSQL</span>
+                  <span class="skill-chip glow-chip">TimescaleDB</span>
+                  <span class="skill-chip glow-chip">Advanced Excel (Power Query, VBA)</span>
+                </div>
+              </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Production Use</p>
+                <p class="story-body">
+                  Built 5-table PostgreSQL Star Schemas with 13 B-tree indexes, TimescaleDB hypertables for EV battery
+                  telemetry, and LME A356 pricing models in Excel Power Query / VBA.
+                </p>
+              </div>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag core">XGBoost &amp; Gradient Boosting</span>
-              <span class="skill-tag core">Random Forest &amp; Scikit-learn</span>
-              <span class="skill-tag">Regression &amp; Classification</span>
-              <span class="skill-tag">Isolation Forest</span>
-              <span class="skill-tag">Feature Engineering</span>
-              <span class="skill-tag">LOCO-CV &amp; StratifiedKFold</span>
-              <span class="skill-tag">SHAP &amp; Optuna</span>
-              <span class="skill-tag">MLflow</span>
-            </div>
-          </div>
 
-          <div class="skill-group">
-            <div class="skill-group-head">
-              <h3 class="skill-group-title">Data Pipelines, Streaming &amp; APIs</h3>
-              <span class="skill-group-sub">Engineering</span>
+            <div class="skill-card-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
+              <span class="reveal-cue" aria-hidden="true">Hover for proof ↑</span>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag core">Apache Spark (PySpark)</span>
-              <span class="skill-tag core">Apache Kafka</span>
-              <span class="skill-tag">Spark Structured Streaming</span>
-              <span class="skill-tag">FastAPI &amp; Pydantic</span>
-              <span class="skill-tag">ETL Automation</span>
-              <span class="skill-tag">Docker Compose</span>
-              <span class="skill-tag">Git &amp; Pytest</span>
-            </div>
-          </div>
+          </article>
 
-          <div class="skill-group">
-            <div class="skill-group-head">
-              <h3 class="skill-group-title">BI, Visualization &amp; Automation</h3>
-              <span class="skill-group-sub">Analytics</span>
+          <!-- Group 2: ML -->
+          <article class="skill-card card glow-card reveal-card" tabindex="0">
+            <div class="skill-card-head">
+              <div>
+                <h3>Machine Learning &amp; Statistics</h3>
+                <p class="skill-one-line">Leak-free tabular modeling, validation, and explainability.</p>
+              </div>
+              <span class="skill-group-sub">ML</span>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag core">Power BI (DAX, Star Schema)</span>
-              <span class="skill-tag core">Streamlit</span>
-              <span class="skill-tag">Matplotlib &amp; Seaborn</span>
-              <span class="skill-tag">Plotly</span>
-              <span class="skill-tag">Exploratory Data Analysis</span>
-              <span class="skill-tag">Selenium &amp; Tesseract OCR</span>
-              <span class="skill-tag">OpenPyXL</span>
+
+            <div class="card-reveal-stage skill-stage">
+              <div class="card-face-default">
+                <div class="skill-chips">
+                  <span class="skill-chip glow-chip core">XGBoost &amp; Gradient Boosting</span>
+                  <span class="skill-chip glow-chip core">Random Forest &amp; Scikit-learn</span>
+                  <span class="skill-chip glow-chip">Regression &amp; Classification</span>
+                  <span class="skill-chip glow-chip">Isolation Forest</span>
+                  <span class="skill-chip glow-chip">Feature Engineering</span>
+                  <span class="skill-chip glow-chip">LOCO-CV &amp; StratifiedKFold</span>
+                  <span class="skill-chip glow-chip">SHAP &amp; Optuna</span>
+                  <span class="skill-chip glow-chip">MLflow</span>
+                </div>
+              </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Validation Rigor</p>
+                <p class="story-body">
+                  Reached 2.70-cycle LOCO-CV MAE (R² 0.955) on NASA EV RUL, 0.9992 ROC-AUC on imbalanced loan
+                  propensity, and audited SHAP drivers and negative cross-chemistry results honestly.
+                </p>
+              </div>
             </div>
-          </div>
+
+            <div class="skill-card-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
+              <span class="reveal-cue" aria-hidden="true">Hover for proof ↑</span>
+            </div>
+          </article>
+
+          <!-- Group 3: Data Engineering / Streaming -->
+          <article class="skill-card card glow-card reveal-card" tabindex="0">
+            <div class="skill-card-head">
+              <div>
+                <h3>Data Engineering &amp; Streaming</h3>
+                <p class="skill-one-line">Micro-batch streaming, distributed ML, and typed APIs.</p>
+              </div>
+              <span class="skill-group-sub">Streaming &amp; DE</span>
+            </div>
+
+            <div class="card-reveal-stage skill-stage">
+              <div class="card-face-default">
+                <div class="skill-chips">
+                  <span class="skill-chip glow-chip core">Apache Spark (PySpark)</span>
+                  <span class="skill-chip glow-chip core">Apache Kafka</span>
+                  <span class="skill-chip glow-chip">Spark Structured Streaming</span>
+                  <span class="skill-chip glow-chip">FastAPI &amp; Pydantic</span>
+                  <span class="skill-chip glow-chip">ETL Automation</span>
+                  <span class="skill-chip glow-chip">Docker Compose</span>
+                </div>
+              </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Latency &amp; Scale</p>
+                <p class="story-body">
+                  Wired Kafka producers to Spark Structured Streaming at ~0.3–0.7 s/batch steady state, processed 468 MB
+                  Steam logs in PySpark MLlib, and shipped Dockerized FastAPI scoring endpoints.
+                </p>
+              </div>
+            </div>
+
+            <div class="skill-card-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
+              <span class="reveal-cue" aria-hidden="true">Hover for proof ↑</span>
+            </div>
+          </article>
+
+          <!-- Group 4: BI -->
+          <article class="skill-card card glow-card reveal-card" tabindex="0">
+            <div class="skill-card-head">
+              <div>
+                <h3>Business Intelligence &amp; Visualization</h3>
+                <p class="skill-one-line">Executive dashboards, market share tracking, and live apps.</p>
+              </div>
+              <span class="skill-group-sub">BI</span>
+            </div>
+
+            <div class="card-reveal-stage skill-stage">
+              <div class="card-face-default">
+                <div class="skill-chips">
+                  <span class="skill-chip glow-chip core">Power BI (DAX, Star Schema)</span>
+                  <span class="skill-chip glow-chip core">Streamlit</span>
+                  <span class="skill-chip glow-chip">Matplotlib &amp; Seaborn</span>
+                  <span class="skill-chip glow-chip">Plotly</span>
+                  <span class="skill-chip glow-chip">Exploratory Data Analysis</span>
+                </div>
+              </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Commercial Impact</p>
+                <p class="story-body">
+                  Maintained 10 interconnected Power BI dashboards across 13 OEM &amp; Tier-1 accounts at Linamar, plus
+                  5-tab live EV telemetry and interactive CarDekho Streamlit apps.
+                </p>
+              </div>
+            </div>
+
+            <div class="skill-card-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
+              <span class="reveal-cue" aria-hidden="true">Hover for proof ↑</span>
+            </div>
+          </article>
+
+          <!-- Group 5: Tools -->
+          <article class="skill-card card glow-card reveal-card skill-card-wide" tabindex="0">
+            <div class="skill-card-head">
+              <div>
+                <h3>Tools &amp; Workflow Automation</h3>
+                <p class="skill-one-line">Testing, browser/OCR extraction, and manufacturing QA discipline.</p>
+              </div>
+              <span class="skill-group-sub">Tools</span>
+            </div>
+
+            <div class="card-reveal-stage skill-stage">
+              <div class="card-face-default">
+                <div class="skill-chips">
+                  <span class="skill-chip glow-chip core">Git &amp; Pytest</span>
+                  <span class="skill-chip glow-chip core">Selenium</span>
+                  <span class="skill-chip glow-chip">Tesseract OCR</span>
+                  <span class="skill-chip glow-chip">OpenPyXL</span>
+                  <span class="skill-chip glow-chip">HIRA &amp; 5S / Poka-yoke</span>
+                </div>
+              </div>
+              <div class="card-face-story">
+                <p class="story-kicker">Inside Story · Human-in-the-Loop Automation</p>
+                <p class="story-body">
+                  Automated 6-step web ASN/EDI retrieval with Selenium + OpenPyXL to cut weekly prep ~93% while keeping
+                  a verification gate, backed by Pytest regression suites.
+                </p>
+              </div>
+            </div>
+
+            <div class="skill-card-footer">
+              <button type="button" class="tap-story-btn" aria-expanded="false">Inside story</button>
+              <span class="reveal-cue" aria-hidden="true">Hover for proof ↑</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="education">
+    <!-- ==================== EDUCATION ==================== -->
+    <section id="education" class="section education-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-group">
           <div>
             <p class="section-label">Academic Background</p>
             <h2>Education</h2>
@@ -1536,33 +1112,37 @@
         </div>
 
         <div class="edu-grid">
-          <article class="edu-card primary-edu">
+          <article class="edu-card card glow-card primary-edu">
             <div class="edu-year">Oct 2024 – Sep 2026</div>
             <h3 class="edu-degree">M.Tech in Data Science &amp; Engineering</h3>
             <p class="edu-school">BITS Pilani (WILP)</p>
-            <p class="edu-detail">Coursework: Machine Learning, Advanced Statistics &amp; Probability, Deep Learning, Big
-              Data Systems. Dissertation: Predictive Lithium-Ion Capacity Degradation Modeling &amp; Streaming Telemetry.
+            <p class="edu-detail">
+              Coursework: Machine Learning, Advanced Statistics &amp; Probability, Deep Learning, Big Data Systems.
+              Dissertation: Predictive Lithium-Ion Capacity Degradation Modeling &amp; Streaming Telemetry.
             </p>
           </article>
 
-          <article class="edu-card">
+          <article class="edu-card card glow-card">
             <div class="edu-year">2020 – 2023</div>
             <h3 class="edu-degree">B.Tech in Automobile Engineering</h3>
             <p class="edu-school">Symbiosis Skills &amp; Professional University, Pune</p>
-            <p class="edu-detail">CGPA: <strong>8.55 / 10</strong> (First Class with Distinction). Quantitative methods,
-              systems analysis, and engineering optimization.</p>
+            <p class="edu-detail">
+              CGPA: <strong>8.55 / 10</strong> (First Class with Distinction). Quantitative methods, systems analysis,
+              and engineering optimization.
+            </p>
           </article>
 
-          <article class="edu-card">
+          <article class="edu-card card glow-card">
             <div class="edu-year">2017 – 2020</div>
             <h3 class="edu-degree">Diploma in Automobile Engineering</h3>
             <p class="edu-school">Pimpri Chinchwad Polytechnic / MSBTE</p>
-            <p class="edu-detail">Aggregate: <strong>76.27%</strong> (Final Semester: 83.56%, First Class with
-              Distinction).</p>
+            <p class="edu-detail">
+              Aggregate: <strong>76.27%</strong> (Final Semester: 83.56%, First Class with Distinction).
+            </p>
           </article>
         </div>
 
-        <div class="credentials-strip">
+        <div class="credentials-strip card glow-card">
           <div><strong>Languages:</strong> English (Professional Working), Hindi (Native), Marathi (Native)</div>
           <div><strong>Honors:</strong> First Class with Distinction — B.Tech (SSPU, 2023) &amp; Diploma (MSBTE, 2020)
           </div>
@@ -1570,33 +1150,49 @@
       </div>
     </section>
 
-    <section id="contact">
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section contact-section">
       <div class="container">
-        <div class="contact-panel">
-          <div>
+        <div class="contact-panel card glow-card">
+          <div class="contact-copy-col">
             <p class="section-label">Let's Connect</p>
             <h2>Ready to turn data &amp; models into measurable impact.</h2>
             <p class="contact-copy">
               Actively seeking full-time opportunities across India where analytical rigor, SQL/Power BI storytelling,
               and applied ML engineering drive real business decisions.
             </p>
-            <p class="contact-roles">Target Roles: Data Scientist · Associate Data Scientist · Data Analyst · Analytics
-              Engineer</p>
+            <p class="contact-roles">
+              Target Roles: Data Scientist · Associate Data Scientist · Data Analyst · Analytics Engineer
+            </p>
+
+            <!-- Hand-drawn Annotation 6 -->
+            <div class="annotation annotation-contact" aria-hidden="true">
+              <span class="annotation-text">always up for a data problem</span>
+              <svg class="annotation-arrow" viewBox="0 0 92 38" width="92" height="38" fill="none">
+                <path class="draw-path" d="M 10 26 C 36 32, 62 24, 80 10" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path class="draw-path" d="M 70 10 L 81 9 L 78 19" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
           </div>
+
           <div class="contact-links">
-            <button type="button" class="contact-btn" id="copyEmailBtn">
+            <button type="button" class="contact-btn card glow-card" id="copyEmailBtn">
               <span>Copy Email Address</span>
               <span class="sub">jayhiran24@gmail.com</span>
             </button>
-            <a class="contact-btn" href="mailto:jayhiran24@gmail.com">
+            <a class="contact-btn card glow-card" href="mailto:jayhiran24@gmail.com">
               <span>Send Email</span>
               <span class="sub">Direct mailto ↗</span>
             </a>
-            <a class="contact-btn" href="https://www.linkedin.com/in/jayhiran24" target="_blank" rel="noopener">
+            <a class="contact-btn card glow-card" href="https://www.linkedin.com/in/jayhiran24" target="_blank"
+              rel="noopener noreferrer">
               <span>LinkedIn Profile</span>
               <span class="sub">in/jayhiran24 ↗</span>
             </a>
-            <a class="contact-btn" href="https://github.com/JayHiran24" target="_blank" rel="noopener">
+            <a class="contact-btn card glow-card" href="https://github.com/JayHiran24" target="_blank"
+              rel="noopener noreferrer">
               <span>GitHub Repositories</span>
               <span class="sub">github.com/JayHiran24 ↗</span>
             </a>
@@ -1606,90 +1202,16 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 Jay Abhay Hiran · Pune, India (Open to Relocate: PAN India)</span>
-      <span>Built with HTML, CSS &amp; vanilla JS · Hosted on GitHub Pages</span>
+      <span>Built with HTML, CSS &amp; vanilla JS · GitHub Pages</span>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    // Central photograph configuration: change `src` or `alt` here if replacing the portrait filename.
-    var PORTRAIT_CONFIG = {
-      src: 'assets/jay-hiran.jpg',
-      alt: 'Portrait of Jay Abhay Hiran, Data Scientist and Data Analyst'
-    };
-
-    (function () {
-      var portraitEl = document.getElementById('profilePortrait');
-      if (portraitEl && PORTRAIT_CONFIG.src) {
-        portraitEl.src = PORTRAIT_CONFIG.src;
-        portraitEl.alt = PORTRAIT_CONFIG.alt;
-      }
-
-      // Theme Toggle
-      var themeBtn = document.getElementById('themeToggle');
-      themeBtn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme') || 'light';
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem('jah-theme', next);
-        } catch (e) { }
-      });
-
-      // Project Filter
-      var filterBtns = document.querySelectorAll('.filter-btn');
-      var cards = document.querySelectorAll('.project-card');
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var filter = btn.getAttribute('data-filter');
-          cards.forEach(function (card) {
-            var tags = (card.getAttribute('data-tags') || '').split(' ');
-            if (filter === 'all' || tags.indexOf(filter) !== -1) {
-              card.classList.remove('hidden-card');
-            } else {
-              card.classList.add('hidden-card');
-            }
-          });
-        });
-      });
-
-      // Copy Email with Toast
-      var copyBtn = document.getElementById('copyEmailBtn');
-      var toast = document.getElementById('toast');
-      var toastTimer = null;
-      copyBtn.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('jayhiran24@gmail.com').then(showToast).catch(fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-      });
-
-      function fallbackCopy() {
-        var input = document.createElement('input');
-        input.value = 'jayhiran24@gmail.com';
-        document.body.appendChild(input);
-        input.select();
-        try { document.execCommand('copy'); } catch (e) { }
-        document.body.removeChild(input);
-        showToast();
-      }
-
-      function showToast() {
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('show');
-        }, 2400);
-      }
-    })();
-  </script>
+  <script src="js/main.js" defer></script>
 </body>
 
 </html>
